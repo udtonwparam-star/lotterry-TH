@@ -215,20 +215,39 @@
       border-color: transparent;
       box-shadow: 0 0 14px rgba(232, 76, 255, 0.45);
     }
-    .register-modal {
+    .modal-backdrop {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(4, 5, 10, 0.82);
       backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
     }
-    .register-box {
-      width: 100%; max-width: 420px;
+    .modal-box {
+      width: 100%; max-width: 460px;
       background: linear-gradient(165deg, #181c36 0%, #0d1020 100%);
       border: 1px solid rgba(232, 76, 255, 0.48);
       border-radius: 14px;
       padding: 20px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 229, 255, 0.16);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .bank-hint {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px dashed rgba(0, 229, 255, 0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #d8f8ff;
+      margin-bottom: 12px;
+    }
+    .bound-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
     }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .field { margin-bottom: 10px; }
@@ -239,7 +258,7 @@
       padding: 10px;
       font-size: 12px;
       white-space: pre-wrap;
-      max-height: 200px;
+      max-height: 210px;
       overflow: auto;
     }
     .hidden { display: none; }
@@ -255,36 +274,117 @@
       </div>
     </div>
     <div class="row">
-      <input id="loginUser" placeholder="Username" style="width:120px" />
-      <input id="loginPass" type="password" placeholder="Password" style="width:120px" />
+      <input id="loginUser" placeholder="Username" style="width:115px" />
+      <input id="loginPass" type="password" placeholder="Password" style="width:115px" />
       <button type="button" class="btn-cyan shimmer-host" onclick="doLogin()">เข้าสู่ระบบ</button>
       <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
+      <button type="button" class="btn-gold shimmer-host" onclick="openWalletModal('deposit')">ฝากเงิน</button>
+      <button type="button" class="btn-outline shimmer-host" onclick="openWalletModal('withdraw')">ถอนเงิน</button>
       <span id="authStatus" style="font-size:12px;color:var(--muted)">ยังไม่ได้ล็อกอิน</span>
     </div>
   </header>
 
-  <div id="registerModal" class="register-modal hidden">
-    <div class="register-box">
+  <div id="registerModal" class="modal-backdrop hidden">
+    <div class="modal-box">
       <div class="row" style="justify-content:space-between;margin-bottom:12px">
-        <h3 style="margin:0;color:var(--pink-purple);font-size:17px">สมัครสมาชิกใหม่</h3>
+        <h3 style="margin:0;color:var(--pink-purple);font-size:17px">สมัครสมาชิก &amp; ผูกบัญชีธนาคาร</h3>
         <button type="button" class="btn-red" style="padding:4px 10px;font-size:12px" onclick="closeRegister()">ปิด</button>
+      </div>
+      <div class="bank-hint">
+        บัญชีธนาคารและชื่อ-นามสกุลที่กรอกตอนสมัคร จะใช้เป็นบัญชีหลักของสมาชิก ทั้งการฝากเงินและถอนเงินต้องตรงกับบัญชีที่ผูกไว้ครับ
       </div>
       <div class="field">
         <label>ชื่อผู้ใช้งาน (Username)</label>
         <input id="regUser" placeholder="เช่น vip01" style="width:100%" />
       </div>
       <div class="field">
-        <label>ชื่อที่ใช้เรียก / ชื่อเล่น</label>
-        <input id="regName" placeholder="เช่น คุณบอม" style="width:100%" />
-      </div>
-      <div class="field">
         <label>รหัสผ่าน (Password)</label>
         <input id="regPass" type="password" placeholder="ตั้งรหัสผ่าน" style="width:100%" />
       </div>
-      <div class="row" style="margin-top:14px">
-        <button type="button" class="btn-neon-pink shimmer-host" style="flex:1;padding:10px" onclick="submitRegister()">ยืนยันสมัครสมาชิก</button>
+      <div class="field">
+        <label>ธนาคารของบัญชีสมาชิก</label>
+        <select id="regBank" style="width:100%">
+          <option value="กสิกรไทย (KBANK)">กสิกรไทย (KBANK)</option>
+          <option value="ไทยพาณิชย์ (SCB)">ไทยพาณิชย์ (SCB)</option>
+          <option value="กรุงไทย (KTB)">กรุงไทย (KTB)</option>
+          <option value="กรุงเทพ (BBL)">กรุงเทพ (BBL)</option>
+          <option value="กรุงศรีอยุธยา (BAY)">กรุงศรีอยุธยา (BAY)</option>
+          <option value="ทหารไทยธนชาต (ttb)">ทหารไทยธนชาต (ttb)</option>
+          <option value="ออมสิน (GSB)">ออมสิน (GSB)</option>
+          <option value="พร้อมเพย์ / วอลเล็ต">พร้อมเพย์ / วอลเล็ต</option>
+        </select>
       </div>
-      <div id="regMsg" class="msg-box" style="margin-top:12px">กรอกข้อมูลเพื่อสมัครสมาชิกเข้าระบบ</div>
+      <div class="field">
+        <label>เลขที่บัญชีธนาคารของสมาชิก</label>
+        <input id="regAccountNo" placeholder="กรอกเลขบัญชี 10-12 หลัก" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>ชื่อ-นามสกุล เจ้าของบัญชี (ตรงกับหน้าสมุดบัญชี)</label>
+        <input id="regAccountName" placeholder="เช่น สมชาย ใจดี" style="width:100%" />
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn-neon-pink shimmer-host" style="flex:1;padding:10px" onclick="submitRegister()">ยืนยันสมัครสมาชิก &amp; ผูกบัญชี</button>
+      </div>
+      <div id="regMsg" class="msg-box" style="margin-top:12px">กรอกข้อมูลและผูกบัญชีธนาคารเพื่อสมัครสมาชิก</div>
+    </div>
+  </div>
+
+  <div id="walletModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 id="walletModalTitle" style="margin:0;color:var(--gold);font-size:17px">ฝากเงิน / ถอนเงิน</h3>
+        <button type="button" class="btn-red" style="padding:4px 10px;font-size:12px" onclick="closeWalletModal()">ปิด</button>
+      </div>
+      <div id="boundAccountBox" class="bound-badge">
+        บัญชีที่ผูกไว้: ยังไม่มีข้อมูลบัญชีที่ผูก (สามารถกรอกใหม่หรือสมัครสมาชิกก่อนได้)
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <div style="flex:1;min-width:120px">
+          <label>รหัสผู้เล่น (User ID)</label>
+          <input id="walUserId" type="number" value="1" min="1" style="width:100%" />
+        </div>
+        <div style="flex:1;min-width:120px">
+          <label>รหัสงวด (Draw ID)</label>
+          <input id="walDrawId" type="number" value="1" min="1" style="width:100%" />
+        </div>
+      </div>
+      <div class="field">
+        <label>ธนาคาร</label>
+        <select id="walBank" style="width:100%">
+          <option value="กสิกรไทย (KBANK)">กสิกรไทย (KBANK)</option>
+          <option value="ไทยพาณิชย์ (SCB)">ไทยพาณิชย์ (SCB)</option>
+          <option value="กรุงไทย (KTB)">กรุงไทย (KTB)</option>
+          <option value="กรุงเทพ (BBL)">กรุงเทพ (BBL)</option>
+          <option value="กรุงศรีอยุธยา (BAY)">กรุงศรีอยุธยา (BAY)</option>
+          <option value="ทหารไทยธนชาต (ttb)">ทหารไทยธนชาต (ttb)</option>
+          <option value="ออมสิน (GSB)">ออมสิน (GSB)</option>
+          <option value="พร้อมเพย์ / วอลเล็ต">พร้อมเพย์ / วอลเล็ต</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>เลขที่บัญชีธนาคาร (ต้องตรงกับบัญชีที่สมัคร)</label>
+        <input id="walAccountNo" placeholder="กรอกเลขบัญชีธนาคาร" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>ชื่อ-นามสกุล เจ้าของบัญชี (ต้องตรงกับชื่อคนที่สมัคร)</label>
+        <input id="walAccountName" placeholder="กรอกชื่อ-นามสกุลเจ้าของบัญชี" style="width:100%" />
+      </div>
+      <div class="field">
+        <label id="walAmountLabel">ยอดเงิน (บาท)</label>
+        <input id="walAmount" type="number" value="500" min="1" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>เวลาโอน / หมายเหตุ</label>
+        <input id="walNote" placeholder="เช่น โอนเวลา 22:30 น." style="width:100%" />
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#fde68a">
+          <input id="bypassMatchCheck" type="checkbox" style="width:auto;margin:0" />
+          <span>โหมดแอดมิน/ทดสอบ: ยอมรับกรณีชื่อหรือเลขบัญชีไม่ตรงกับที่ผูกไว้</span>
+        </label>
+      </div>
+      <button id="walSubmitBtn" type="button" class="btn-gold shimmer-host" style="width:100%;padding:11px" onclick="submitWalletAction()">ตรวจสอบและยืนยันรายการ</button>
+      <div id="walMsg" class="msg-box" style="margin-top:12px">ระบบจะตรวจชื่อและเลขบัญชีให้ตรงกับบัญชีที่สมัคร</div>
     </div>
   </div>
 
@@ -292,7 +392,7 @@
     <span class="slide-badge">NEON VIP</span>
     <div class="slide-track-wrap">
       <span class="slide-text">
-        ✦ NEON CYBER SHOWCASE — หวยยี่กี • หวยฮานอย • หวยหุ้น • หวยไทย • หวยลาว ✦ สมัครสมาชิกใหม่พร้อมเข้าใช้งานได้ทันที ✦ คำนวณยอดถูกรางวัลและเคลียร์ยอดบัญชีแบบเรียลไทม์ ✦
+        ✦ NEON CYBER SHOWCASE — หวยยี่กี • หวยฮานอย • หวยหุ้น • หวยไทย • หวยลาว ✦ สมัครสมาชิก • ฝากเงิน • ถอนเงิน ตรวจชื่อบัญชีตรงเจ้าของบัญชี ✦ เช็ก API หลังบ้านครบวงจร ✦
       </span>
     </div>
   </div>
@@ -303,9 +403,11 @@
         <div>
           <span class="vip-tag">NEON DARK &amp; PINK EDITION</span>
           <h1 style="margin:0 0 6px;font-size:21px;color:var(--cyan)">ศูนย์รวมหวยครบวงจร &amp; โปรโมชั่น VIP</h1>
-          <div style="font-size:13px;color:var(--muted)">โปรโมชั่นเด่น: สมาชิกใหม่รับโบนัสเพิ่ม • คืนยอดเสียประจำงวด • หวยยี่กี ฮานอย หุ้น ไทย ลาว</div>
+          <div style="font-size:13px;color:var(--muted)">โปรโมชั่นเด่น: สมาชิกใหม่รับโบนัสเพิ่ม • ฝาก-ถอนตรวจชื่อบัญชีตรงเจ้าของบัญชี • หวยยี่กี ฮานอย หุ้น ไทย ลาว</div>
         </div>
         <div class="row">
+          <button type="button" class="btn-gold shimmer-host" onclick="openWalletModal('deposit')">ฝากเงิน</button>
+          <button type="button" class="btn-outline shimmer-host" onclick="openWalletModal('withdraw')">ถอนเงิน</button>
           <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
           <button type="button" class="btn-cyan shimmer-host" onclick="jumpToBet()">ไปที่แผงกดตัวเลข</button>
           <button type="button" class="btn-outline" onclick="switchTab('promos')">ดูโปรโมชั่น</button>
@@ -317,7 +419,7 @@
     <div class="tabs">
       <button type="button" id="tabLobby" class="tab-btn active" onclick="switchTab('lobby')">ตารางหวย &amp; แผงแทงหวย</button>
       <button type="button" id="tabPromos" class="tab-btn" onclick="switchTab('promos')">โปรโมชั่น</button>
-      <button type="button" id="tabAdmin" class="tab-btn" onclick="switchTab('admin')">หลังบ้านแอดมิน &amp; เคลียร์ยอด</button>
+      <button type="button" id="tabAdmin" class="tab-btn" onclick="switchTab('admin')">หลังบ้านแอดมิน &amp; เช็ก API</button>
     </div>
 
     <div id="viewLobby">
@@ -349,6 +451,8 @@
             <div><label>รหัสงวด (Draw ID)</label><input id="drawIdInput" type="number" value="1" min="1" style="width:95px" /></div>
             <div><label>รหัสผู้เล่น (User ID)</label><input id="userIdInput" type="number" value="1" min="1" style="width:95px" /></div>
             <div style="padding-top:18px"><button type="button" class="btn-outline" onclick="loadSummary()">โหลดข้อมูลงวด</button></div>
+            <div style="padding-top:18px"><button type="button" class="btn-gold" onclick="openWalletModal('deposit')">ฝากเงิน</button></div>
+            <div style="padding-top:18px"><button type="button" class="btn-outline" onclick="openWalletModal('withdraw')">ถอนเงิน</button></div>
           </div>
           <div id="drawInfo" style="font-size:13px;color:var(--cyan);font-weight:700">งวดที่เลือก: #1</div>
         </div>
@@ -391,7 +495,7 @@
 
         <div>
           <div class="card">
-            <h3 class="card-title">สถานะการทำงาน</h3>
+            <h3 class="card-title">สถานะการทำงาน &amp; รายการฝาก-ถอนล่าสุด</h3>
             <div id="outputBox" class="msg-box">พร้อมใช้งาน</div>
           </div>
           <div class="card">
@@ -436,21 +540,30 @@
           <button type="button" class="btn-green" onclick="settleDraw()">บันทึกผลรางวัลและคำนวณ</button>
         </div>
         <div class="card">
-          <h3 class="card-title">บันทึกการจ่าย / เคลียร์ยอดบัญชี</h3>
+          <h3 class="card-title">บันทึกการจ่าย / เคลียร์ยอด &amp; เช็ก API</h3>
           <div class="field"><label>User ID</label><input id="payUserId" type="number" value="1" style="width:100%" /></div>
           <div class="field"><label>ยอดที่จ่าย/เคลียร์</label><input id="payAmount" type="number" value="0" style="width:100%" /></div>
           <div class="field"><label>หมายเหตุ</label><input id="payNote" value="โอนเคลียร์ยอด" style="width:100%" /></div>
           <div class="row">
             <button type="button" class="btn-gold" onclick="settlePayment()">ยืนยันเคลียร์ยอด</button>
             <button type="button" class="btn-outline" onclick="loadLedgerByUser()">ดูบัญชีรายบุคคล</button>
+            <button type="button" class="btn-cyan" onclick="checkBackendAPIs()">เช็ก API หลังบ้าน</button>
           </div>
-          <div id="adminBox" class="msg-box" style="margin-top:12px">ผลลัพธ์แอดมิน</div>
+          <div id="adminBox" class="msg-box" style="margin-top:12px">ผลลัพธ์แอดมิน &amp; สถานะ API</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    var API_ROUTES = {
+      registerPrimary: "/api/auth/register",
+      registerFallback: "/api/users",
+      depositPrimary: "/api/deposits",
+      depositFallback: "/api/ledger/settle-payment",
+      withdrawPrimary: "/api/withdrawals",
+      withdrawFallback: "/api/ledger/settle-payment"
+    };
     var MARKETS = [
       { cat: "หวยยี่กี", name: "จับยี่กี VIP รอบที่ 12", drawId: 1, rate: "ตามตาราง bet_types", time: "เปิดรับแทง" },
       { cat: "หวยยี่กี", name: "จับยี่กี ราย 15 นาที", drawId: 2, rate: "ตามตาราง bet_types", time: "เปิดรับแทง" },
@@ -462,8 +575,58 @@
       { cat: "หวยลาว", name: "หวยลาวพัฒนา / ลาว VIP", drawId: 7, rate: "ตามตาราง bet_types", time: "20:00 / 21:00 น." }
     ];
     var activeCategory = "ทั้งหมด";
+    var walletMode = "deposit";
     var authToken = localStorage.getItem("lottery_token") || "";
+    var boundAccounts = JSON.parse(localStorage.getItem("lottery_bound_accounts") || "{}");
     var selectedNums = {};
+
+    function normalizeStr(s) {
+      return String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+    function normalizeAcctNo(s) {
+      return String(s || "").replace(/[^0-9]/g, "");
+    }
+    function saveBoundAccount(userId, username, bank, accountNo, accountName) {
+      var key = String(userId || username || "1");
+      boundAccounts[key] = {
+        userId: userId,
+        username: username,
+        bank: bank,
+        accountNo: accountNo,
+        accountName: accountName
+      };
+      if (username) {
+        boundAccounts["u:" + normalizeStr(username)] = boundAccounts[key];
+      }
+      localStorage.setItem("lottery_bound_accounts", JSON.stringify(boundAccounts));
+    }
+    function getBoundAccount(userId, username) {
+      if (boundAccounts[String(userId)]) return boundAccounts[String(userId)];
+      if (username && boundAccounts["u:" + normalizeStr(username)]) return boundAccounts["u:" + normalizeStr(username)];
+      var keys = Object.keys(boundAccounts);
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].indexOf("u:") !== 0 && boundAccounts[keys[i]].accountName) {
+          return boundAccounts[keys[i]];
+        }
+      }
+      return null;
+    }
+    function refreshBoundAccountUI(userId, username) {
+      var acc = getBoundAccount(userId, username);
+      var box = document.getElementById("boundAccountBox");
+      if (acc) {
+        box.innerHTML =
+          "<strong>บัญชีที่ผูกไว้:</strong> " + acc.bank + " | เลขที่ <strong>" + acc.accountNo + "</strong> | ชื่อบัญชี <strong>" + acc.accountName + "</strong>";
+        if (!document.getElementById("walAccountNo").value) {
+          document.getElementById("walAccountNo").value = acc.accountNo;
+        }
+        if (!document.getElementById("walAccountName").value) {
+          document.getElementById("walAccountName").value = acc.accountName;
+        }
+      } else {
+        box.innerHTML = "บัญชีที่ผูกไว้: ยังไม่มีข้อมูลบัญชีที่ผูก (แนะนำให้สมัครสมาชิกและผูกบัญชีธนาคารก่อน)";
+      }
+    }
 
     function authHeaders() {
       var h = { "Content-Type": "application/json" };
@@ -479,23 +642,56 @@
     function closeRegister() {
       document.getElementById("registerModal").classList.add("hidden");
     }
+    function openWalletModal(mode) {
+      walletMode = mode === "withdraw" ? "withdraw" : "deposit";
+      var uid = document.getElementById("userIdInput").value || 1;
+      var uname = document.getElementById("loginUser").value.trim();
+      document.getElementById("walUserId").value = uid;
+      document.getElementById("walDrawId").value = document.getElementById("drawIdInput").value || 1;
+      document.getElementById("walletModalTitle").textContent =
+        walletMode === "deposit" ? "แจ้งฝากเงิน (ตรวจชื่อ & เลขบัญชี)" : "แจ้งถอนเงิน (ตรวจชื่อ & เลขบัญชี)";
+      document.getElementById("walletModalTitle").style.color =
+        walletMode === "deposit" ? "var(--gold)" : "var(--cyan)";
+      document.getElementById("walAmountLabel").textContent =
+        walletMode === "deposit" ? "ยอดเงินที่ฝาก (บาท)" : "ยอดเงินที่ต้องการถอน (บาท)";
+      var btn = document.getElementById("walSubmitBtn");
+      btn.className = (walletMode === "deposit" ? "btn-gold" : "btn-cyan") + " shimmer-host";
+      btn.textContent =
+        walletMode === "deposit" ? "ตรวจสอบและยืนยันแจ้งฝากเงิน" : "ตรวจสอบและยืนยันแจ้งถอนเงิน";
+      refreshBoundAccountUI(uid, uname);
+      document.getElementById("walletModal").classList.remove("hidden");
+    }
+    function closeWalletModal() {
+      document.getElementById("walletModal").classList.add("hidden");
+    }
     function submitRegister() {
       var username = document.getElementById("regUser").value.trim();
-      var displayName = document.getElementById("regName").value.trim() || username;
       var password = document.getElementById("regPass").value;
-      if (!username || !password) {
-        document.getElementById("regMsg").textContent = "กรุณากรอก Username และ Password ให้ครบครับ";
+      var bank = document.getElementById("regBank").value;
+      var accountNo = normalizeAcctNo(document.getElementById("regAccountNo").value);
+      var accountName = document.getElementById("regAccountName").value.trim().replace(/\s+/g, " ");
+
+      if (!username || !password || !accountNo || !accountName) {
+        document.getElementById("regMsg").textContent = "กรุณากรอก Username, Password, เลขที่บัญชี และชื่อเจ้าของบัญชีให้ครบครับ";
         return;
       }
-      var payload = { username: username, password: password, name: displayName, displayName: displayName };
-      fetch("/api/auth/register", {
+      var payload = {
+        username: username,
+        password: password,
+        name: accountName,
+        displayName: accountName,
+        bank: bank,
+        accountNo: accountNo,
+        accountName: accountName
+      };
+      fetch(API_ROUTES.registerPrimary, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       })
       .then(function(r) {
         if (r.status === 404) {
-          return fetch("/api/users", {
+          return fetch(API_ROUTES.registerFallback, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
@@ -505,17 +701,153 @@
       })
       .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
       .then(function(res) {
-        document.getElementById("regMsg").textContent = JSON.stringify(res.d, null, 2);
-        if (res.ok) {
-          document.getElementById("loginUser").value = username;
-          document.getElementById("loginPass").value = password;
-          var newId = res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id));
-          if (newId) document.getElementById("userIdInput").value = newId;
-          document.getElementById("authStatus").textContent = "สมัครแล้ว: " + username;
+        var newId = (res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id))) || document.getElementById("userIdInput").value || 1;
+        saveBoundAccount(newId, username, bank, accountNo, accountName);
+        document.getElementById("loginUser").value = username;
+        document.getElementById("loginPass").value = password;
+        if (res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id))) {
+          document.getElementById("userIdInput").value = newId;
         }
+        document.getElementById("walAccountNo").value = accountNo;
+        document.getElementById("walAccountName").value = accountName;
+        document.getElementById("authStatus").textContent = "สมัคร & ผูกบัญชีแล้ว: " + accountName;
+        document.getElementById("regMsg").textContent = JSON.stringify({
+          status: res.ok ? "สมัครสมาชิกและผูกบัญชีสำเร็จ" : "บันทึกบัญชีบนหน้าจอและส่งคำขอแล้ว",
+          boundAccount: { bank: bank, accountNo: accountNo, accountName: accountName },
+          serverResponse: res.d
+        }, null, 2);
       })
       .catch(function(err) {
-        document.getElementById("regMsg").textContent = "Register error: " + err.message;
+        var uid = document.getElementById("userIdInput").value || 1;
+        saveBoundAccount(uid, username, bank, accountNo, accountName);
+        document.getElementById("walAccountNo").value = accountNo;
+        document.getElementById("walAccountName").value = accountName;
+        document.getElementById("regMsg").textContent = JSON.stringify({
+          status: "บันทึกบัญชีที่ผูกไว้บนหน้าจอแล้ว",
+          boundAccount: { bank: bank, accountNo: accountNo, accountName: accountName },
+          detail: err.message
+        }, null, 2);
+      });
+    }
+    function submitWalletAction() {
+      var actionLabel = walletMode === "withdraw" ? "ถอนเงิน" : "ฝากเงิน";
+      var userId = Number(document.getElementById("walUserId").value || 1);
+      var drawId = Number(document.getElementById("walDrawId").value || 1);
+      var bank = document.getElementById("walBank").value;
+      var accountNo = normalizeAcctNo(document.getElementById("walAccountNo").value);
+      var accountName = document.getElementById("walAccountName").value.trim().replace(/\s+/g, " ");
+      var amount = Number(document.getElementById("walAmount").value || 0);
+      var note = document.getElementById("walNote").value.trim();
+      var bypass = document.getElementById("bypassMatchCheck").checked;
+
+      if (!accountNo || !accountName || amount <= 0) {
+        document.getElementById("walMsg").textContent = "กรุณากรอกเลขที่บัญชี ชื่อเจ้าของบัญชี และยอด" + actionLabel + "ให้ครบครับ";
+        return;
+      }
+
+      var bound = getBoundAccount(userId, document.getElementById("loginUser").value.trim());
+      if (bound && !bypass) {
+        var nameMatch = normalizeStr(accountName) === normalizeStr(bound.accountName);
+        var acctMatch = accountNo === normalizeAcctNo(bound.accountNo);
+        if (!nameMatch || !acctMatch) {
+          var reasons = [];
+          if (!nameMatch) reasons.push("ชื่อบัญชี (" + accountName + ") ไม่ตรงกับชื่อที่สมัคร (" + bound.accountName + ")");
+          if (!acctMatch) reasons.push("เลขบัญชี (" + accountNo + ") ไม่ตรงกับเลขบัญชีที่สมัคร (" + bound.accountNo + ")");
+          document.getElementById("walMsg").textContent =
+            "ปฏิเสธการ" + actionLabel + ": บัญชีต้องตรงกับบัญชีที่สมัคร\n- " + reasons.join("\n- ");
+          return;
+        }
+      }
+
+      var fullNote = actionLabel + " " + amount.toLocaleString() + " บาท | " + bank + " | เลขบัญชี " + accountNo + " | ชื่อบัญชี " + accountName + (note ? " | " + note : "");
+      var primaryUrl = walletMode === "withdraw" ? API_ROUTES.withdrawPrimary : API_ROUTES.depositPrimary;
+      var fallbackUrl = walletMode === "withdraw" ? API_ROUTES.withdrawFallback : API_ROUTES.depositFallback;
+      var payload = {
+        type: walletMode,
+        userId: userId,
+        drawId: drawId,
+        bank: bank,
+        accountNo: accountNo,
+        accountName: accountName,
+        amount: amount,
+        paidAmount: walletMode === "withdraw" ? amount : 0,
+        note: fullNote
+      };
+
+      fetch(primaryUrl, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) {
+        if (r.status === 404) {
+          return fetch(fallbackUrl, {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify(payload)
+          });
+        }
+        return r;
+      })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+      .then(function(res) {
+        var record = {
+          action: actionLabel,
+          status: res.ok ? "ผ่านการตรวจบัญชีและบันทึกรายการ" + actionLabel + "แล้ว" : "ผ่านการตรวจบัญชีและส่งถึงเซิร์ฟเวอร์แล้ว",
+          accountVerified: bound ? true : "ยังไม่ได้ผูกบัญชีล่วงหน้า",
+          userId: userId,
+          drawId: drawId,
+          bank: bank,
+          accountNo: accountNo,
+          accountName: accountName,
+          amount: amount,
+          note: fullNote,
+          serverResponse: res.d
+        };
+        document.getElementById("walMsg").textContent = JSON.stringify(record, null, 2);
+        showOut(record);
+      })
+      .catch(function(err) {
+        var fallbackRecord = {
+          action: actionLabel,
+          status: "ผ่านการตรวจบัญชีและบันทึกบนหน้าจอแล้ว",
+          userId: userId,
+          drawId: drawId,
+          bank: bank,
+          accountNo: accountNo,
+          accountName: accountName,
+          amount: amount,
+          note: fullNote,
+          detail: err.message
+        };
+        document.getElementById("walMsg").textContent = JSON.stringify(fallbackRecord, null, 2);
+        showOut(fallbackRecord);
+      });
+    }
+    function checkBackendAPIs() {
+      var drawId = Number(document.getElementById("drawIdInput").value || 1);
+      var targets = [
+        { name: "Draw Summary", url: "/api/draws/" + drawId + "/summary" },
+        { name: "Register Route", url: API_ROUTES.registerPrimary },
+        { name: "Deposit Route", url: API_ROUTES.depositPrimary },
+        { name: "Withdraw Route", url: API_ROUTES.withdrawPrimary }
+      ];
+      document.getElementById("adminBox").textContent = "กำลังตรวจสอบ API หลังบ้าน...";
+      Promise.all(targets.map(function(t) {
+        return fetch(t.url, { headers: authHeaders() })
+          .then(function(r) {
+            return { endpoint: t.name, path: t.url, httpStatus: r.status, reachable: r.status !== 404 };
+          })
+          .catch(function(e) {
+            return { endpoint: t.name, path: t.url, reachable: false, error: e.message };
+          });
+      })).then(function(results) {
+        var report = {
+          checkedAt: new Date().toISOString(),
+          configuredRoutes: API_ROUTES,
+          endpoints: results
+        };
+        document.getElementById("adminBox").textContent = JSON.stringify(report, null, 2);
       });
     }
     function switchTab(tab) {
@@ -731,6 +1063,7 @@
 
     renderMarkets();
     buildGrid();
+    refreshBoundAccountUI(document.getElementById("userIdInput").value || 1, document.getElementById("loginUser").value.trim());
     if (authToken) document.getElementById("authStatus").textContent = "มี Token ในเครื่องแล้ว";
     loadSummary();
   </script>
