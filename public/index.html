@@ -1,113 +1,442 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lottery System Dashboard</title>
-<style>
-  :root {
-    --bg: #1a1a1a;
-    --card: #242424;
-    --border: #383838;
-    --accent: #ffbf00;
-    --accent-text: #141414;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-  }
-  body[data-theme="cyan"] {
-    --bg: #11161d;
-    --card: #18212c;
-    --border: #273547;
-    --accent: #00e5ff;
-    --accent-text: #081318;
-  }
-  body[data-theme="emerald"] {
-    --bg: #101916;
-    --card: #172420;
-    --border: #253b34;
-    --accent: #10b981;
-    --accent-text: #061510;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; transition: background .2s, color .2s; }
-  .wrap { max-width: 920px; margin: 0 auto; }
-  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
-  h1 { margin: 0; font-size: 22px; color: var(--accent); letter-spacing: .5px; }
-  .themes { display: flex; gap: 8px; }
-  .theme-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-size: 13px; }
-  .theme-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-  .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .val { font-size: 22px; font-weight: 700; color: var(--accent); }
-  textarea, input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 10px; }
-  .btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent); color: var(--accent-text); font-weight: 700; cursor: pointer; }
-  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; white-space: pre-wrap; color: var(--text); font-size: 13px; margin: 10px 0 0; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOTTERY VIP — ระบบแทงหวยออนไลน์</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #141820;
+      --panel-2: #1b212c;
+      --gold: #f5b727;
+      --gold-dim: rgba(245, 183, 39, 0.16);
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --green: #16a34a;
+      --red: #dc2626;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(90deg, #11151d, #191f2b);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select, textarea, button {
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 12px; font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 1px solid var(--gold); }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button:hover { filter: brightness(1.08); }
+    .btn-gold { background: var(--gold); color: #111; border: none; }
+    .btn-green { background: var(--green); color: #fff; border: none; }
+    .btn-red { background: var(--red); color: #fff; border: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    .tabs { display: flex; gap: 8px; padding: 14px 20px 0; }
+    .tab-btn { padding: 10px 18px; border-radius: 10px 10px 0 0; border-bottom: none; }
+    .tab-btn.active { background: var(--panel); color: var(--gold); border-color: var(--gold); }
+    .container { padding: 16px 20px 40px; max-width: 1320px; margin: 0 auto; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); margin: 0 0 12px; }
+    .num-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0; }
+    @media (max-width: 640px) { .num-grid { grid-template-columns: repeat(5, 1fr); } }
+    .num-btn { padding: 9px 4px; font-size: 13px; text-align: center; background: var(--panel-2); }
+    .num-btn.selected { background: var(--gold); color: #111; font-weight: 800; border-color: var(--gold); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--panel-2); padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: rgba(22,163,74,0.2); color: #4ade80; }
+    .badge-cancel { background: rgba(220,38,38,0.2); color: #f87171; }
+    .msg-box {
+      background: #0d1016; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; color: #e2e8f0; white-space: pre-wrap; max-height: 200px; overflow: auto;
+    }
+    .hidden { display: none; }
+    label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .field { margin-bottom: 10px; }
+  </style>
 </head>
-<body data-theme="gold">
-  <div class="wrap">
-    <div class="top">
-      <h1>LOTTERY CONTROL CENTER</h1>
-      <div class="themes">
-        <button class="theme-btn active" onclick="setTheme('gold', this)">ทองเข้ม</button>
-        <button class="theme-btn" onclick="setTheme('cyan', this)">ฟ้าคราม</button>
-        <button class="theme-btn" onclick="setTheme('emerald', this)">เขียวมรกต</button>
+<body>
+  <header>
+    <div class="brand">LOTTERY VIP</div>
+    <div class="row">
+      <input id="loginUser" placeholder="Username" style="width:130px" />
+      <input id="loginPass" type="password" placeholder="Password" style="width:130px" />
+      <button class="btn-gold" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <span id="authStatus" style="font-size:12px;color:var(--muted)">ยังไม่ได้ล็อกอิน</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button id="tabPlay" class="tab-btn active" onclick="switchTab('play')">หน้าแทงหวย (ผู้เล่น)</button>
+    <button id="tabAdmin" class="tab-btn" onclick="switchTab('admin')">จัดการงวด &amp; ผลรางวัล (แอดมิน)</button>
+  </div>
+
+  <div class="container">
+    <!-- แท็บผู้เล่น -->
+    <div id="viewPlay">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <div>
+              <label>รหัสงวด (Draw ID)</label>
+              <input id="drawIdInput" type="number" value="1" min="1" style="width:100px" />
+            </div>
+            <div>
+              <label>รหัสผู้เล่น (User ID)</label>
+              <input id="userIdInput" type="number" value="1" min="1" style="width:100px" />
+            </div>
+            <div style="padding-top:18px">
+              <button class="btn-outline" onclick="loadSummary()">โหลดข้อมูลงวด</button>
+            </div>
+          </div>
+          <div id="drawInfo" style="font-size:13px;color:var(--muted)">กำลังรอโหลดข้อมูลงวด...</div>
+        </div>
+      </div>
+
+      <div class="stats" id="summaryStats">
+        <div class="stat-box"><div class="stat-label">จำนวนบิล</div><div class="stat-val" id="stSlips">0</div></div>
+        <div class="stat-box"><div class="stat-label">ยอดแทงรวม</div><div class="stat-val" id="stGross">0</div></div>
+        <div class="stat-box"><div class="stat-label">ส่วนลด</div><div class="stat-val" id="stDisc">0</div></div>
+        <div class="stat-box"><div class="stat-label">ยอดสุทธิ</div><div class="stat-val" id="stNet">0</div></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- แผงกดตัวเลข -->
+        <div class="card">
+          <h3 class="card-title">แผงเลือกเลข (00 - 99)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <select id="betMode">
+              <option value="บนxล่าง">บน x ล่าง (เช่น 12=50x50)</option>
+              <option value="บน">2 ตัวบน (เช่น 12=50)</option>
+              <option value="ล่าง">2 ตัวล่าง (เช่น 12=50)</option>
+              <option value="3ตัวตรง">3 ตัวตรง (เช่น 123=50)</option>
+              <option value="3ตัวโต๊ด">3 ตัวโต๊ด (เช่น 123โต๊ด=50)</option>
+            </select>
+            <input id="betAmount" type="number" value="20" min="1" placeholder="ราคา (บาท)" style="width:110px" />
+            <button class="btn-outline" onclick="selectDouble()">เลขเบิ้ล</button>
+            <button class="btn-outline" onclick="clearSelected()">ล้างเลขที่เลือก</button>
+          </div>
+          <div class="num-grid" id="grid0099"></div>
+          <div class="field" style="margin-top:10px">
+            <label>ข้อความโพย (สร้างอัตโนมัติจากเลขที่เลือก หรือพิมพ์เองได้เลย)</label>
+            <textarea id="rawTextInput" rows="3" placeholder="เช่น 12=50x50 หรือ 34=20"></textarea>
+          </div>
+          <div class="field">
+            <label>หมายเหตุลูกค้า (ถ้ามี)</label>
+            <input id="customerNoteInput" placeholder="เช่น ลูกค้าโอนแล้ว / โพยด่วน" style="width:100%" />
+          </div>
+          <button class="btn-gold" style="width:100%;padding:12px" onclick="submitSlip()">ส่งโพยเข้าระบบ</button>
+        </div>
+
+        <!-- โพยในงวดและผลตอบกลับ -->
+        <div>
+          <div class="card">
+            <h3 class="card-title">สถานะการทำงาน</h3>
+            <div id="outputBox" class="msg-box">พร้อมใช้งาน</div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">รายการโพยในงวดนี้</h3>
+            <div style="overflow:auto;max-height:360px">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>รายการ</th>
+                    <th>ยอดสุทธิ</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="slipsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="label">สถานะเซิร์ฟเวอร์</div>
-        <div class="val" id="apiStatus">PORT 4000</div>
-      </div>
-      <div class="card">
-        <div class="label">CHAT ID ทดสอบ</div>
-        <div class="val">123456789</div>
-      </div>
-      <div class="card">
-        <div class="label">บิลล่าสุดที่เทสต์</div>
-        <div class="val" id="lastBill">BOT-3610317</div>
-      </div>
-    </div>
+    <!-- แท็บแอดมิน -->
+    <div id="viewAdmin" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">ออกผลรางวัล &amp; คำนวณยอด (Settle Draw)</h3>
+          <div class="field">
+            <label>3 ตัวบน (resultTop)</label>
+            <input id="resTop" placeholder="เช่น 456" style="width:100%" />
+          </div>
+          <div class="field">
+            <label>2 ตัวล่าง (result2Down)</label>
+            <input id="res2Down" placeholder="เช่น 89" style="width:100%" />
+          </div>
+          <div class="field">
+            <label>3 ตัวหน้า คั่นด้วยลูกน้ำ (result3Front)</label>
+            <input id="res3Front" placeholder="เช่น 111,222" style="width:100%" />
+          </div>
+          <div class="field">
+            <label>3 ตัวล่าง คั่นด้วยลูกน้ำ (result3Back)</label>
+            <input id="res3Back" placeholder="เช่น 333,444" style="width:100%" />
+          </div>
+          <button class="btn-green" onclick="settleDraw()">บันทึกผลรางวัลและคำนวณ</button>
+        </div>
 
-    <div class="card">
-      <div class="label">ส่งโพยทดสอบผ่าน Webhook (/api/webhooks/telegram)</div>
-      <input id="chatId" value="123456789" />
-      <textarea id="slipText" rows="2">12x50</textarea>
-      <button class="btn" onclick="sendSlip()">ส่งโพยเข้าระบบ</button>
-      <pre id="resultBox">พร้อมใช้งาน — กด "ส่งโพยเข้าระบบ" เพื่อทดสอบยิง API</pre>
+        <div class="card">
+          <h3 class="card-title">บันทึกการจ่าย / เคลียร์ยอดบัญชี (Settle Payment)</h3>
+          <div class="field">
+            <label>User ID</label>
+            <input id="payUserId" type="number" value="1" style="width:100%" />
+          </div>
+          <div class="field">
+            <label>ยอดที่จ่าย/เคลียร์ (paidAmount)</label>
+            <input id="payAmount" type="number" value="0" style="width:100%" />
+          </div>
+          <div class="field">
+            <label>หมายเหตุ (note)</label>
+            <input id="payNote" value="โอนเคลียร์ยอด" style="width:100%" />
+          </div>
+          <button class="btn-gold" onclick="settlePayment()">ยืนยันเคลียร์ยอด</button>
+          <div id="adminBox" class="msg-box" style="margin-top:12px">ผลลัพธ์การทำงานของแอดมินจะแสดงที่นี่</div>
+        </div>
+      </div>
     </div>
   </div>
 
-<script>
-  function setTheme(name, el) {
-    document.body.setAttribute("data-theme", name);
-    document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
-    if (el) el.classList.add("active");
-  }
-  async function sendSlip() {
-    const chatId = Number(document.getElementById("chatId").value || 123456789);
-    const text = document.getElementById("slipText").value;
-    const box = document.getElementById("resultBox");
-    box.textContent = "กำลังส่งข้อมูล...";
-    try {
-      const res = await fetch("/api/webhooks/telegram", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: { chat: { id: chatId }, text } })
-      });
-      const data = await res.json();
-      box.textContent = JSON.stringify(data, null, 2);
-      if (data.replyText) {
-        const match = data.replyText.match(/BOT-\d+/);
-        if (match) document.getElementById("lastBill").textContent = match[0];
-      }
-    } catch (e) {
-      box.textContent = "เชื่อมต่อไม่สำเร็จ: " + e.message;
+  <script>
+    let authToken = localStorage.getItem("lottery_token") || "";
+    const selectedNums = new Set();
+
+    function authHeaders() {
+      const h = { "Content-Type": "application/json" };
+      if (authToken) h["Authorization"] = "Bearer " + authToken;
+      return h;
     }
-  }
-</script>
+
+    function showOut(data) {
+      document.getElementById("outputBox").textContent =
+        typeof data === "string" ? data : JSON.stringify(data, null, 2);
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabPlay").classList.toggle("active", tab === "play");
+      document.getElementById("tabAdmin").classList.toggle("active", tab === "admin");
+      document.getElementById("viewPlay").classList.toggle("hidden", tab !== "play");
+      document.getElementById("viewAdmin").classList.toggle("hidden", tab !== "admin");
+    }
+
+    function buildGrid() {
+      const wrap = document.getElementById("grid0099");
+      wrap.innerHTML = "";
+      for (let i = 0; i < 100; i++) {
+        const num = String(i).padStart(2, "0");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn";
+        btn.textContent = num;
+        btn.dataset.num = num;
+        btn.onclick = () => toggleNum(num, btn);
+        wrap.appendChild(btn);
+      }
+    }
+
+    function toggleNum(num, btn) {
+      if (selectedNums.has(num)) {
+        selectedNums.delete(num);
+        btn.classList.remove("selected");
+      } else {
+        selectedNums.add(num);
+        btn.classList.add("selected");
+      }
+      syncRawTextFromSelected();
+    }
+
+    function selectDouble() {
+      clearSelected();
+      for (let i = 0; i < 10; i++) {
+        const num = ${i}${i};
+        selectedNums.add(num);
+        const btn = document.querySelector(.num-btn[data-num="${num}"]);
+        if (btn) btn.classList.add("selected");
+      }
+      syncRawTextFromSelected();
+    }
+
+    function clearSelected() {
+      selectedNums.clear();
+      document.querySelectorAll(".num-btn.selected").forEach(b => b.classList.remove("selected"));
+      document.getElementById("rawTextInput").value = "";
+    }
+
+    function syncRawTextFromSelected() {
+      const amt = Number(document.getElementById("betAmount").value || 20);
+      const mode = document.getElementById("betMode").value;
+      const lines = Array.from(selectedNums).map(n => {
+        if (mode === "บนxล่าง") return ${n}=${amt}x${amt};
+        if (mode === "บน") return บน ${n}=${amt};
+        if (mode === "ล่าง") return ล่าง ${n}=${amt};
+        if (mode === "3ตัวโต๊ด") return ${n}โต๊ด=${amt};
+        return ${n}=${amt};
+      });
+      document.getElementById("rawTextInput").value = lines.join("\n");
+    }
+
+    document.getElementById("betAmount").addEventListener("input", syncRawTextFromSelected);
+    document.getElementById("betMode").addEventListener("change", syncRawTextFromSelected);
+
+    async function doLogin() {
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value;
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) return showOut(data);
+        if (data.token) {
+          authToken = data.token;
+          localStorage.setItem("lottery_token", authToken);
+        }
+        document.getElementById("authStatus").textContent = ล็อกอินแล้ว: ${username};
+        showOut(data);
+      } catch (err) {
+        showOut("Login error: " + err.message);
+      }
+    }
+
+    async function loadSummary() {
+      const drawId = Number(document.getElementById("drawIdInput").value || 1);
+      try {
+        const res = await fetch(/api/draws/${drawId}/summary, { headers: authHeaders() });
+        const data = await res.json();
+        if (!res.ok) return showOut(data);
+
+        const t = data.totals || {};
+        document.getElementById("stSlips").textContent = t.slipCount ?? 0;
+        document.getElementById("stGross").textContent = Number(t.grossAmount ?? 0).toLocaleString();
+        document.getElementById("stDisc").textContent = Number(t.discountAmount ?? 0).toLocaleString();
+        document.getElementById("stNet").textContent = Number(t.netAmount ?? 0).toLocaleString();
+
+        const d = data.draw;
+        document.getElementById("drawInfo").textContent = d
+          ? งวดที่ ${d.id} | สถานะ: ${d.status || "-"}
+          : ไม่พบข้อมูลงวดที่ ${drawId};
+
+        const tbody = document.getElementById("slipsTable");
+        tbody.innerHTML = "";
+        (data.slips || []).forEach(s => {
+          const tr = document.createElement("tr");
+          const isCancel = s.status === "cancelled" || s.cancelled_at;
+          tr.innerHTML = `
+            <td>#${s.id}</td>
+            <td>${s.user_id ?? "-"}</td>
+            <td>${s.raw_text || s.rawText || "-"}</td>
+            <td>${Number(s.net_amount ?? s.gross_amount ?? 0).toLocaleString()}</td>
+            <td><span class="badge ${isCancel ? "badge-cancel" : "badge-ok"}">${s.status || "active"}</span></td>
+            <td>${isCancel ? "-" : `<button class="btn-red" style="padding:4px 8px;font-size:12px" onclick="cancelSlip(${s.id})">ยกเลิก</button>`}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        showOut("Load summary error: " + err.message);
+      }
+    }
+
+    async function submitSlip() {
+      const drawId = Number(document.getElementById("drawIdInput").value || 1);
+      const userId = Number(document.getElementById("userIdInput").value || 1);
+      const rawText = document.getElementById("rawTextInput").value.trim();
+      const customerNote = document.getElementById("customerNoteInput").value.trim() || null;
+      if (!rawText) return showOut("กรุณาเลือกตัวเลขหรือพิมพ์รายการโพยก่อนครับ");
+
+      try {
+        const res = await fetch("/api/slips", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ drawId, userId, rawText, customerNote })
+        });
+        const data = await res.json();
+        showOut(data);
+        if (res.ok) loadSummary();
+      } catch (err) {
+        showOut("Submit slip error: " + err.message);
+      }
+    }
+
+    async function cancelSlip(slipId) {
+      try {
+        const res = await fetch(/api/slips/${slipId}/cancel, {
+          method: "PATCH",
+          headers: authHeaders()
+        });
+        const data = await res.json();
+        showOut(data);
+        if (res.ok) loadSummary();
+      } catch (err) {
+        showOut("Cancel error: " + err.message);
+      }
+    }
+
+    async function settleDraw() {
+      const drawId = Number(document.getElementById("drawIdInput").value || 1);
+      const resultTop = document.getElementById("resTop").value.trim();
+      const result2Down = document.getElementById("res2Down").value.trim();
+      const result3Front = document.getElementById("res3Front").value.split(",").map(s => s.trim()).filter(Boolean);
+      const result3Back = document.getElementById("res3Back").value.split(",").map(s => s.trim()).filter(Boolean);
+      try {
+        const res = await fetch(/api/draws/${drawId}/settle, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ resultTop, result2Down, result3Front, result3Back })
+        });
+        const data = await res.json();
+        document.getElementById("adminBox").textContent = JSON.stringify(data, null, 2);
+        if (res.ok) loadSummary();
+      } catch (err) {
+        document.getElementById("adminBox").textContent = "Settle error: " + err.message;
+      }
+    }
+
+    async function settlePayment() {
+      const drawId = Number(document.getElementById("drawIdInput").value || 1);
+      const userId = Number(document.getElementById("payUserId").value || 1);
+      const paidAmount = Number(document.getElementById("payAmount").value || 0);
+      const note = document.getElementById("payNote").value.trim() || "โอนเคลียร์ยอด";
+      try {
+        const res = await fetch("/api/ledger/settle-payment", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ userId, drawId, paidAmount, note })
+        });
+        const data = await res.json();
+        document.getElementById("adminBox").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("adminBox").textContent = "Payment error: " + err.message;
+      }
+    }
+
+    buildGrid();
+    if (authToken) document.getElementById("authStatus").textContent = "มี Token ในเครื่องแล้ว";
+    loadSummary();
+  </script>
 </body>
-</html>`);
-});
+</html>
