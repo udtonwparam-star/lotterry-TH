@@ -329,13 +329,21 @@
       var lines = [];
       for (var n in selectedNums) {
         if (!selectedNums.hasOwnProperty(n)) continue;
-        if (mode === "บนxล่าง") lines.push(n + "=" + amt + "x" + amt);
-        else if (mode === "บน") lines.push("บน " + n + "=" + amt);
-        else if (mode === "ล่าง") lines.push("ล่าง " + n + "=" + amt);
-        else if (mode === "3ตัวโต๊ด") lines.push(n + "โต๊ด=" + amt);
-        else lines.push(n + "=" + amt);
+        if (mode === "บนxล่าง") {
+          lines.push(n + " บน " + amt);
+          lines.push(n + " ล่าง " + amt);
+        } else if (mode === "บน") {
+          lines.push(n + " บน " + amt);
+        } else if (mode === "ล่าง") {
+          lines.push(n + " ล่าง " + amt);
+        } else if (mode === "3ตัวโต๊ด") {
+          lines.push(n + " โต๊ด " + amt);
+        } else {
+          lines.push(n + " บน " + amt);
+        }
       }
       document.getElementById("rawTextInput").value = lines.join("\n");
+
     }
     document.getElementById("betAmount").addEventListener("input", syncRawTextFromSelected);
     document.getElementById("betMode").addEventListener("change", syncRawTextFromSelected);
