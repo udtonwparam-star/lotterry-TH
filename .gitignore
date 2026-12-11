@@ -4,3 +4,9 @@
 node_modules/
 *.bak
 test.json
+.env
+.env.*
+!.env.example
+node_modules/
+*.bak
+test.json
