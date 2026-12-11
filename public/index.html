@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lottery System Dashboard</title>
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --card: #242424;
+    --border: #383838;
+    --accent: #ffbf00;
+    --accent-text: #141414;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+  }
+  body[data-theme="cyan"] {
+    --bg: #11161d;
+    --card: #18212c;
+    --border: #273547;
+    --accent: #00e5ff;
+    --accent-text: #081318;
+  }
+  body[data-theme="emerald"] {
+    --bg: #101916;
+    --card: #172420;
+    --border: #253b34;
+    --accent: #10b981;
+    --accent-text: #061510;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; transition: background .2s, color .2s; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 22px; color: var(--accent); letter-spacing: .5px; }
+  .themes { display: flex; gap: 8px; }
+  .theme-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-size: 13px; }
+  .theme-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .val { font-size: 22px; font-weight: 700; color: var(--accent); }
+  textarea, input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 10px; }
+  .btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent); color: var(--accent-text); font-weight: 700; cursor: pointer; }
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; white-space: pre-wrap; color: var(--text); font-size: 13px; margin: 10px 0 0; }
+</style>
+</head>
+<body data-theme="gold">
+  <div class="wrap">
+    <div class="top">
+      <h1>LOTTERY CONTROL CENTER</h1>
+      <div class="themes">
+        <button class="theme-btn active" onclick="setTheme('gold', this)">ทองเข้ม</button>
+        <button class="theme-btn" onclick="setTheme('cyan', this)">ฟ้าคราม</button>
+        <button class="theme-btn" onclick="setTheme('emerald', this)">เขียวมรกต</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">สถานะเซิร์ฟเวอร์</div>
+        <div class="val" id="apiStatus">PORT 4000</div>
+      </div>
+      <div class="card">
+        <div class="label">CHAT ID ทดสอบ</div>
+        <div class="val">123456789</div>
+      </div>
+      <div class="card">
+        <div class="label">บิลล่าสุดที่เทสต์</div>
+        <div class="val" id="lastBill">BOT-3610317</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">ส่งโพยทดสอบผ่าน Webhook (/api/webhooks/telegram)</div>
+      <input id="chatId" value="123456789" />
+      <textarea id="slipText" rows="2">12x50</textarea>
+      <button class="btn" onclick="sendSlip()">ส่งโพยเข้าระบบ</button>
+      <pre id="resultBox">พร้อมใช้งาน — กด "ส่งโพยเข้าระบบ" เพื่อทดสอบยิง API</pre>
+    </div>
+  </div>
+
+<script>
+  function setTheme(name, el) {
+    document.body.setAttribute("data-theme", name);
+    document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+    if (el) el.classList.add("active");
+  }
+  async function sendSlip() {
+    const chatId = Number(document.getElementById("chatId").value || 123456789);
+    const text = document.getElementById("slipText").value;
+    const box = document.getElementById("resultBox");
+    box.textContent = "กำลังส่งข้อมูล...";
+    try {
+      const res = await fetch("/api/webhooks/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: { chat: { id: chatId }, text } })
+      });
+      const data = await res.json();
+      box.textContent = JSON.stringify(data, null, 2);
+      if (data.replyText) {
+        const match = data.replyText.match(/BOT-\d+/);
+        if (match) document.getElementById("lastBill").textContent = match[0];
+      }
+    } catch (e) {
+      box.textContent = "เชื่อมต่อไม่สำเร็จ: " + e.message;
+    }
+  }
+</script>
+</body>
+</html>`);
+});
