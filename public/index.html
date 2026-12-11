@@ -3,18 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROYAL LOTTO VIP - NEON CYBER LOBBY</title>
-
-  <meta name="theme-color" content="#07080e" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
-
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ROYAL LOTTO VIP" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-
+  <title>ROYAL LOTTO VIP — NEON CYBER LOBBY</title>
   <style>
     :root {
       --bg: #07080e;
@@ -30,1110 +19,720 @@
       --muted: #9aa3c7;
       --border: rgba(0, 229, 255, 0.24);
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
     body {
       margin: 0;
       background:
         radial-gradient(circle at 86% 10%, rgba(232, 76, 255, 0.18), transparent 38%),
-        radial-gradient(circle at 14% 4%, rgba(0, 229, 255, 0.2), transparent 42%),
+        radial-gradient(circle at 14% 4%, rgba(0, 229, 255, 0.20), transparent 42%),
         radial-gradient(circle at 50% 100%, rgba(157, 78, 221, 0.14), transparent 48%),
         linear-gradient(180deg, #090b14 0%, var(--bg) 100%);
       color: var(--text);
-      min-height: 100vh;
     }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 18px 16px 48px;
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
     }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, rgba(16, 19, 34, 0.94), rgba(25, 18, 46, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.12);
+    @keyframes slideMarquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 21px;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, var(--cyan), var(--pink-purple), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .shimmer-host { position: relative; overflow: hidden; }
+    .shimmer-host::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 229, 255, 0.16),
+        rgba(232, 76, 255, 0.22),
+        transparent
+      );
+      animation: shimmerSweep 3.6s infinite;
+      pointer-events: none;
     }
-
-    .brand small {
-      color: var(--muted);
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 8, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-chip {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #07080e; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(232, 76, 255, 0.45);
+    }
+    .brand { font-size: 19px; font-weight: 800; color: var(--cyan); letter-spacing: 0.5px; text-shadow: 0 0 14px rgba(0, 229, 255, 0.35); }
+    .brand-sub { font-size: 11px; color: var(--pink-purple); font-weight: 700; }
+    .slide-bar {
+      background: linear-gradient(90deg, #0d1020, #1c122e, #0d1020);
+      border-bottom: 1px solid rgba(232, 76, 255, 0.32);
+      padding: 7px 16px;
+      display: flex; align-items: center; gap: 10px;
+      overflow: hidden;
+    }
+    .slide-badge {
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      color: #07080e; font-weight: 900; font-size: 11px;
+      padding: 2px 9px; border-radius: 999px; flex-shrink: 0;
+    }
+    .slide-track-wrap { overflow: hidden; flex: 1; white-space: nowrap; }
+    .slide-text {
+      display: inline-block;
+      padding-left: 12px;
       font-size: 12px;
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .install-app-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      background: linear-gradient(135deg, rgba(16, 22, 46, 0.95), rgba(44, 18, 68, 0.95));
-      color: #f5f7ff;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.2), inset 0 0 12px rgba(232, 76, 255, 0.14);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .install-app-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--cyan);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.38), 0 0 14px rgba(232, 76, 255, 0.25);
-    }
-
-    .install-app-btn:active {
-      transform: scale(0.98);
-    }
-
-    .install-app-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .install-app-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.15;
-    }
-
-    .install-app-title {
-      font-size: 13px;
       font-weight: 700;
-      color: #ffffff;
+      color: #f5d0fe;
+      animation: slideMarquee 18s linear infinite;
     }
-
-    .install-app-sub {
-      font-size: 10px;
-      color: #7dd3fc;
+    .slide-text:hover { animation-play-state: paused; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, textarea, button {
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 8px;
+      padding: 8px 12px; font-size: 13px;
     }
-
-    .install-app-btn.is-installed {
-      border-color: rgba(16, 185, 129, 0.6);
-      opacity: 0.92;
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--pink-purple);
+      box-shadow: 0 0 0 2px rgba(232, 76, 255, 0.25);
     }
-
-    .btn {
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
-    }
-
+    button { cursor: pointer; font-weight: 700; transition: 0.15s; }
+    button:hover { filter: brightness(1.12); transform: translateY(-1px); }
     .btn-cyan {
-      background: linear-gradient(135deg, #0099cc, #00e5ff);
-      color: #041018;
-      border: none;
+      background: linear-gradient(135deg, var(--cyan), #0099ff);
+      color: #061018; border: none;
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.3);
     }
-
-    .btn-pink {
-      background: linear-gradient(135deg, #9d4edd, #e84cff);
-      color: #ffffff;
-      border: none;
+    .btn-neon-pink {
+      background: linear-gradient(135deg, var(--pink-purple), var(--violet));
+      color: #ffffff; border: none;
+      box-shadow: 0 4px 16px rgba(232, 76, 255, 0.35);
     }
-
     .btn-gold {
-      background: linear-gradient(135deg, #d97706, #ffbf00);
-      color: #150e00;
-      border: none;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #0b0d14; border: none;
+      box-shadow: 0 4px 14px rgba(255, 191, 0, 0.25);
     }
-
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #03150e;
-      border: none;
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04140f; border: none;
     }
-
-    .btn-crimson {
-      background: linear-gradient(135deg, #be123c, #ff3b6b);
-      color: #ffffff;
-      border: none;
+    .btn-red { background: var(--crimson); color: #fff; border: none; }
+    .btn-outline {
+      background: rgba(232, 76, 255, 0.08);
+      border: 1px solid var(--pink-purple);
+      color: #f5b8ff;
     }
-
-    .shimmer-bar {
-      margin-top: 14px;
-      height: 6px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--pink-purple), var(--gold), var(--cyan));
-      background-size: 200% 100%;
-      animation: shimmerMove 3.5s linear infinite;
-      opacity: 0.85;
+    .container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 56px; }
+    .hero-banner {
+      background: linear-gradient(125deg, #14182e 0%, #0b0e1a 52%, #241133 100%);
+      border: 1px solid rgba(232, 76, 255, 0.42);
+      border-radius: 15px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-
-    @keyframes shimmerMove {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 900px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: rgba(16, 19, 34, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 16px;
+    .vip-tag {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
       color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--panel-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .stat-box small {
-      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
       font-size: 11px;
-      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
-
-    .stat-box strong {
-      font-size: 18px;
-      color: var(--gold);
-      margin-top: 4px;
-      display: block;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: var(--panel-2);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { background: var(--panel); border: 1px solid rgba(0, 229, 255, 0.22); }
     .tab-btn.active {
-      color: #061018;
-      background: var(--cyan);
-      border-color: var(--cyan);
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      color: #07080e;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(232, 76, 255, 0.35);
     }
-
-    .num-pad {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .num-pad {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .num-btn {
-      padding: 8px 4px;
-      border-radius: 8px;
+    .card {
+      background: linear-gradient(180deg, rgba(19, 23, 42, 0.96) 0%, rgba(12, 15, 28, 0.98) 100%);
       border: 1px solid rgba(0, 229, 255, 0.22);
-      background: #0d1120;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-
+    .card-title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--cyan); }
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .promo-box {
+      background: linear-gradient(155deg, #1d1636 0%, #101426 100%);
+      border: 1px solid rgba(232, 76, 255, 0.34);
+      border-radius: 11px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .pill { background: var(--panel-2); border: 1px solid rgba(0, 229, 255, 0.2); }
+    .pill.active {
+      background: linear-gradient(135deg, var(--cyan), var(--pink-purple));
+      color: #07080e;
+      border-color: transparent;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 650px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(0, 229, 255, 0.14); text-align: left; }
+    th { color: #f5b8ff; background: rgba(8, 10, 20, 0.72); }
+    tr:hover td { background: rgba(232, 76, 255, 0.08); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat {
+      background: linear-gradient(160deg, #1a1834 0%, #0f1324 100%);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      border-radius: 11px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .stat-v { font-size: 18px; font-weight: 800; color: var(--cyan); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .num-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0; }
+    @media (max-width: 640px) { .num-grid { grid-template-columns: repeat(5, 1fr); } }
+    .num-btn {
+      background: linear-gradient(180deg, #191d36 0%, #101324 100%);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+    .num-btn:hover { border-color: var(--pink-purple); }
     .num-btn.selected {
       background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
-      color: #ffffff;
-      border-color: #ffffff;
+      color: #07080e;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(232, 76, 255, 0.45);
     }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 229, 255, 0.25);
-      background: #0b0e1a;
-      color: var(--text);
-      font-size: 13px;
-    }
-
-    .bank-box {
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 12px;
-      line-height: 1.55;
-      margin-bottom: 10px;
-    }
-
-    .bank-box.gold {
-      background: rgba(255, 191, 0, 0.09);
-      border-color: rgba(255, 191, 0, 0.42);
-    }
-
-    .log-box {
-      background: #090c16;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
-      max-height: 240px;
-      overflow: auto;
-      white-space: pre-wrap;
-      color: #d6deff;
-    }
-
-    .slip-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 260px;
-      overflow: auto;
-    }
-
-    .slip-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 12, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .register-modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(4, 5, 10, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
       padding: 16px;
-      z-index: 999;
     }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: #121629;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 0 35px rgba(0, 229, 255, 0.22);
+    .register-box {
+      width: 100%; max-width: 420px;
+      background: linear-gradient(165deg, #181c36 0%, #0d1020 100%);
+      border: 1px solid rgba(232, 76, 255, 0.48);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 229, 255, 0.16);
     }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field { margin-bottom: 10px; }
+    .msg-box {
+      background: #060811;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow: auto;
     }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      color: var(--cyan);
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-chip shimmer-host">RL</div>
+      <div>
+        <div class="brand">ROYAL LOTTO VIP</div>
+        <div class="brand-sub">NEON CYBER &amp; LOTTERY CLUB</div>
+      </div>
+    </div>
+    <div class="row">
+      <input id="loginUser" placeholder="Username" style="width:120px" />
+      <input id="loginPass" type="password" placeholder="Password" style="width:120px" />
+      <button type="button" class="btn-cyan shimmer-host" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
+      <span id="authStatus" style="font-size:12px;color:var(--muted)">ยังไม่ได้ล็อกอิน</span>
+    </div>
+  </header>
+
+  <div id="registerModal" class="register-modal hidden">
+    <div class="register-box">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0;color:var(--pink-purple);font-size:17px">สมัครสมาชิกใหม่</h3>
+        <button type="button" class="btn-red" style="padding:4px 10px;font-size:12px" onclick="closeRegister()">ปิด</button>
+      </div>
+      <div class="field">
+        <label>ชื่อผู้ใช้งาน (Username)</label>
+        <input id="regUser" placeholder="เช่น vip01" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>ชื่อที่ใช้เรียก / ชื่อเล่น</label>
+        <input id="regName" placeholder="เช่น คุณบอม" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>รหัสผ่าน (Password)</label>
+        <input id="regPass" type="password" placeholder="ตั้งรหัสผ่าน" style="width:100%" />
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn-neon-pink shimmer-host" style="flex:1;padding:10px" onclick="submitRegister()">ยืนยันสมัครสมาชิก</button>
+      </div>
+      <div id="regMsg" class="msg-box" style="margin-top:12px">กรอกข้อมูลเพื่อสมัครสมาชิกเข้าระบบ</div>
+    </div>
+  </div>
+
+  <div class="slide-bar shimmer-host">
+    <span class="slide-badge">NEON VIP</span>
+    <div class="slide-track-wrap">
+      <span class="slide-text">
+        ✦ NEON CYBER SHOWCASE — หวยยี่กี • หวยฮานอย • หวยหุ้น • หวยไทย • หวยลาว ✦ สมัครสมาชิกใหม่พร้อมเข้าใช้งานได้ทันที ✦ คำนวณยอดถูกรางวัลและเคลียร์ยอดบัญชีแบบเรียลไทม์ ✦
+      </span>
+    </div>
+  </div>
+
   <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <h1>ROYAL LOTTO VIP</h1>
-        <small id="userStatusText">สถานะ: ยังไม่ได้เข้าสู่ระบบ | ยอดเงินคงเหลือ: 0.00 บาท</small>
+    <div class="hero-banner shimmer-host">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <span class="vip-tag">NEON DARK &amp; PINK EDITION</span>
+          <h1 style="margin:0 0 6px;font-size:21px;color:var(--cyan)">ศูนย์รวมหวยครบวงจร &amp; โปรโมชั่น VIP</h1>
+          <div style="font-size:13px;color:var(--muted)">โปรโมชั่นเด่น: สมาชิกใหม่รับโบนัสเพิ่ม • คืนยอดเสียประจำงวด • หวยยี่กี ฮานอย หุ้น ไทย ลาว</div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
+          <button type="button" class="btn-cyan shimmer-host" onclick="jumpToBet()">ไปที่แผงกดตัวเลข</button>
+          <button type="button" class="btn-outline" onclick="switchTab('promos')">ดูโปรโมชั่น</button>
+          <button type="button" class="btn-outline" onclick="switchTab('admin')">หลังบ้านแอดมิน</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" id="tabLobby" class="tab-btn active" onclick="switchTab('lobby')">ตารางหวย &amp; แผงแทงหวย</button>
+      <button type="button" id="tabPromos" class="tab-btn" onclick="switchTab('promos')">โปรโมชั่น</button>
+      <button type="button" id="tabAdmin" class="tab-btn" onclick="switchTab('admin')">หลังบ้านแอดมิน &amp; เคลียร์ยอด</button>
+    </div>
+
+    <div id="viewLobby">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <h2 class="card-title" style="margin:0">ตารางรายการหวย</h2>
+          <div class="row" id="catPills">
+            <button type="button" class="pill active" onclick="filterCategory('ทั้งหมด', this)">ทั้งหมด</button>
+            <button type="button" class="pill" onclick="filterCategory('หวยยี่กี', this)">หวยยี่กี</button>
+            <button type="button" class="pill" onclick="filterCategory('หวยฮานอย', this)">หวยฮานอย</button>
+            <button type="button" class="pill" onclick="filterCategory('หวยหุ้น', this)">หวยหุ้น</button>
+            <button type="button" class="pill" onclick="filterCategory('หวยไทย', this)">หวยไทย</button>
+            <button type="button" class="pill" onclick="filterCategory('หวยลาว', this)">หวยลาว</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>หมวดหวย</th><th>รายการ / รอบ</th><th>Draw ID</th><th>เรทจ่ายอ้างอิง</th><th>รอบเวลา</th><th>เลือกแทง</th></tr>
+            </thead>
+            <tbody id="lotteryMarketTable"></tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="top-actions">
-        <button id="installAppBtn" type="button" class="install-app-btn" aria-label="ติดตั้งแอปพลิเคชัน">
-          <img src="/icon-192.png" alt="ไอคอนแอป" class="install-app-icon" />
-          <span class="install-app-text">
-            <strong class="install-app-title">ติดตั้งแอป</strong>
-            <small id="installAppSub" class="install-app-sub">Android &amp; iOS</small>
-          </span>
-        </button>
-
-        <button id="openAuthBtn" type="button" class="btn btn-cyan">สมัคร / เข้าสู่ระบบ</button>
-        <button id="openDepositBtn" type="button" class="btn btn-emerald">ฝากเงิน</button>
-        <button id="openWithdrawBtn" type="button" class="btn btn-gold">ถอนเงิน</button>
-        <button id="switchAdminBtn" type="button" class="btn btn-pink">โหมดแอดมิน</button>
-        <button id="logoutBtn" type="button" class="btn btn-crimson hidden">ออกจากระบบ</button>
+      <div class="card" id="betSection">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <div><label>รหัสงวด (Draw ID)</label><input id="drawIdInput" type="number" value="1" min="1" style="width:95px" /></div>
+            <div><label>รหัสผู้เล่น (User ID)</label><input id="userIdInput" type="number" value="1" min="1" style="width:95px" /></div>
+            <div style="padding-top:18px"><button type="button" class="btn-outline" onclick="loadSummary()">โหลดข้อมูลงวด</button></div>
+          </div>
+          <div id="drawInfo" style="font-size:13px;color:var(--cyan);font-weight:700">งวดที่เลือก: #1</div>
+        </div>
       </div>
-    </header>
 
-    <div class="shimmer-bar"></div>
+      <div class="stats">
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">จำนวนบิล</div><div class="stat-v" id="stSlips">0</div></div>
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดแทงรวม</div><div class="stat-v" id="stGross">0</div></div>
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">ส่วนลด</div><div class="stat-v" id="stDisc">0</div></div>
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดสุทธิ</div><div class="stat-v" id="stNet">0</div></div>
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดถูกรางวัล</div><div class="stat-v" id="stWin" style="color:var(--pink-purple)">0</div></div>
+      </div>
 
-    <div class="grid-2">
-      <!-- ฝั่งซ้าย: แผงกดเลข & ส่งโพย -->
-      <section class="card">
-        <h2>
-          <span>แผงแทงหวย &amp; ส่งโพย</span>
-          <span style="display:flex; gap:8px; align-items:center;">
-            <input id="drawIdInput" type="number" min="1" value="1" style="width:76px; padding:6px 8px;" title="งวดที่" />
-            <button id="reloadDrawBtn" type="button" class="btn" style="padding:6px 10px;">โหลดงวด</button>
-          </span>
-        </h2>
-
-        <div class="stats">
-          <div class="stat-box">
-            <small>ยอดแทงรวมงวดนี้</small>
-            <strong id="statTotalBet">0.00</strong>
-          </div>
-          <div class="stat-box">
-            <small>จำนวนโพยทั้งหมด</small>
-            <strong id="statSlipCount">0</strong>
-          </div>
-          <div class="stat-box">
-            <small>ผลรางวัลที่ออก</small>
-            <strong id="statResult">-</strong>
-          </div>
-        </div>
-
-        <div class="tabs" id="betTypeTabs">
-          <button type="button" class="tab-btn active" data-type="2up">2 ตัวบน</button>
-          <button type="button" class="tab-btn" data-type="2down">2 ตัวล่าง</button>
-          <button type="button" class="tab-btn" data-type="3up">3 ตัวบน</button>
-          <button type="button" class="tab-btn" data-type="3tod">3 ตัวโต๊ด</button>
-        </div>
-
-        <div class="form-row">
-          <div>
-            <label for="manualNumberInput">เลขที่เลือก (คั่นด้วยจุลภาค เช่น 12, 45, 89)</label>
-            <input id="manualNumberInput" type="text" placeholder="จิ้มเลขด้านล่างหรือพิมพ์เลข" />
-          </div>
-          <div>
-            <label for="betAmountInput">จำนวนเงินต่อเลข (บาท)</label>
-            <input id="betAmountInput" type="number" min="1" step="1" value="20" />
-          </div>
-        </div>
-
-        <div id="numPad" class="num-pad"></div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <button id="submitSlipBtn" type="button" class="btn btn-cyan">ส่งโพยทันที</button>
-          <button id="clearSelectionBtn" type="button" class="btn">ล้างเลขที่เลือก</button>
-        </div>
-
-        <h2 style="margin-top:6px;">รายการโพยในงวดนี้</h2>
-        <div id="slipsList" class="slip-list">
-          <div class="slip-item"><span>ยังไม่มีรายการโพย</span></div>
-        </div>
-      </section>
-
-      <!-- ฝั่งขวา: สถานะการทำงาน & แผงแอดมิน -->
-      <section style="display:flex; flex-direction:column; gap:16px;">
-        <div id="adminPanel" class="card hidden">
-          <h2>
-            <span>แผงควบคุมแอดมิน</span>
-            <button id="checkApiBtn" type="button" class="btn btn-gold" style="padding:6px 10px;">เช็ก API หลังบ้าน</button>
-          </h2>
-
-          <div class="form-row">
-            <div>
-              <label for="win2UpInput">เลขรางวัล 2 ตัวบน</label>
-              <input id="win2UpInput" type="text" maxlength="2" placeholder="เช่น 68" />
-            </div>
-            <div>
-              <label for="win2DownInput">เลขรางวัล 2 ตัวล่าง</label>
-              <input id="win2DownInput" type="text" maxlength="2" placeholder="เช่น 24" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div>
-              <label for="win3UpInput">เลขรางวัล 3 ตัวบน</label>
-              <input id="win3UpInput" type="text" maxlength="3" placeholder="เช่น 568" />
-            </div>
-            <div>
-              <label for="payoutRateInput">อัตราจ่ายอ้างอิง (เท่า)</label>
-              <input id="payoutRateInput" type="number" value="90" />
-            </div>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button id="publishResultBtn" type="button" class="btn btn-pink">ประกาศผลรางวัล</button>
-            <button id="settleDrawBtn" type="button" class="btn btn-emerald">เคลียร์ยอด / คิดเงิน</button>
-          </div>
-        </div>
-
+      <div class="grid-2">
         <div class="card">
-          <h2>สถานะการทำงาน &amp; ผลลัพธ์ระบบ</h2>
-          <div id="statusLog" class="log-box">พร้อมใช้งานระบบ ROYAL LOTTO VIP</div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- Modal สมัครสมาชิก / เข้าสู่ระบบ + ผูกบัญชีธนาคาร -->
-  <div id="authModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="authModalTitle">เข้าสู่ระบบ / สมัครสมาชิก</h3>
-        <button type="button" class="btn" data-close="authModal">ปิด</button>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="modeLoginTab">เข้าสู่ระบบ</button>
-        <button type="button" class="tab-btn" id="modeRegisterTab">สมัครสมาชิก + ผูกบัญชี</button>
-      </div>
-
-      <div class="form-row">
-        <div>
-          <label for="authPhoneInput">เบอร์โทรศัพท์ / ชื่อผู้ใช้</label>
-          <input id="authPhoneInput" type="text" placeholder="08xxxxxxxx" />
-        </div>
-        <div>
-          <label for="authPassInput">รหัสผ่าน</label>
-          <input id="authPassInput" type="password" placeholder="รหัสผ่าน" />
-        </div>
-      </div>
-
-      <div id="registerBankFields" class="hidden">
-        <div class="bank-box">
-          เมื่อสมัครสมาชิก ระบบจะผูกบัญชีธนาคารนี้ไว้ใช้ตรวจสอบชื่อและเลขบัญชีตอนฝาก-ถอนเงินอัตโนมัติ
-        </div>
-        <div class="form-row">
-          <div>
-            <label for="regBankNameInput">ธนาคารของสมาชิก</label>
-            <select id="regBankNameInput">
-              <option value="KBANK">กสิกรไทย (KBANK)</option>
-              <option value="SCB">ไทยพาณิชย์ (SCB)</option>
-              <option value="KTB">กรุงไทย (KTB)</option>
-              <option value="BBL">กรุงเทพ (BBL)</option>
-              <option value="BAY">กรุงศรีอยุธยา (BAY)</option>
-              <option value="TTB">ทีเอ็มบีธนชาต (TTB)</option>
-              <option value="GSB">ออมสิน (GSB)</option>
-              <option value="TRUEMONEY">TrueMoney Wallet</option>
+          <h3 class="card-title">แผงกดตัวเลข (00 - 99)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <select id="betMode">
+              <option value="บนxล่าง">บน x ล่าง (12=50x50)</option>
+              <option value="บน">2 ตัวบน (บน 12=50)</option>
+              <option value="ล่าง">2 ตัวล่าง (ล่าง 12=50)</option>
+              <option value="3ตัวตรง">3 ตัวตรง (123=50)</option>
+              <option value="3ตัวโต๊ด">3 ตัวโต๊ด (123โต๊ด=50)</option>
             </select>
+            <input id="betAmount" type="number" value="20" min="1" style="width:95px" />
+            <button type="button" class="btn-outline" onclick="selectDouble()">เลขเบิ้ล</button>
+            <button type="button" class="btn-outline" onclick="clearSelected()">ล้างเลข</button>
           </div>
-          <div>
-            <label for="regAccountNoInput">เลขที่บัญชีธนาคาร</label>
-            <input id="regAccountNoInput" type="text" placeholder="เช่น 1234567890" />
+          <div class="num-grid" id="grid0099"></div>
+          <div class="field" style="margin-top:10px">
+            <label>ข้อความโพย</label>
+            <textarea id="rawTextInput" rows="3" placeholder="เช่น 12 บน 20 หรือ 34 ล่าง 20"></textarea>
           </div>
+          <div class="field">
+            <label>หมายเหตุ / โปรโมชั่นที่ใช้</label>
+            <input id="customerNoteInput" placeholder="เช่น โปรต้อนรับสมาชิกใหม่" style="width:100%" />
+          </div>
+          <button type="button" class="btn-neon-pink shimmer-host" style="width:100%;padding:12px" onclick="submitSlip()">ส่งโพยเข้าระบบ</button>
         </div>
-        <div style="margin-bottom:10px;">
-          <label for="regAccountNameInput">ชื่อ-นามสกุล เจ้าของบัญชี (ตรงกับสมุดบัญชี)</label>
-          <input id="regAccountNameInput" type="text" placeholder="ชื่อ-นามสกุล จริง" />
-        </div>
-      </div>
 
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button type="button" class="btn" data-close="authModal">ยกเลิก</button>
-        <button id="submitAuthBtn" type="button" class="btn btn-cyan">ยืนยัน</button>
+        <div>
+          <div class="card">
+            <h3 class="card-title">สถานะการทำงาน</h3>
+            <div id="outputBox" class="msg-box">พร้อมใช้งาน</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">รายการโพยในงวดนี้</h3>
+            <div class="table-wrap" style="max-height:320px;overflow-y:auto">
+              <table style="min-width:460px">
+                <thead><tr><th>ID</th><th>User</th><th>รายการ</th><th>ยอดสุทธิ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+                <tbody id="slipsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Modal ฝากเงิน / ถอนเงิน -->
-  <div id="walletModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="walletModalTitle">ฝากเงินเข้าระบบ</h3>
-        <button type="button" class="btn" data-close="walletModal">ปิด</button>
-      </div>
-
-      <!-- กล่องบัญชีรับเงินของเว็บ (แก้ไขข้อมูลจริงของเว็บตรงนี้) -->
-      <div id="webReceiveAccountBox" class="bank-box gold">
-        <strong>บัญชีรับเงินของเว็บ:</strong> ธนาคารกสิกรไทย (KBANK) | เลขที่ <strong>xxx-x-xxxxx-x</strong> | ชื่อบัญชี <strong>ชื่อบัญชีรับเงินของเว็บ</strong>
-      </div>
-
-      <div id="boundAccountBox" class="bank-box">
-        บัญชีที่ผูกไว้: ยังไม่ได้ผูกบัญชี
-      </div>
-
-      <div class="form-row">
-        <div>
-          <label for="walletBankInput">ธนาคาร</label>
-          <input id="walletBankInput" type="text" placeholder="เช่น KBANK" />
-        </div>
-        <div>
-          <label for="walletAmountInput">จำนวนเงิน (บาท)</label>
-          <input id="walletAmountInput" type="number" min="1" step="1" value="100" />
+    <div id="viewPromos" class="hidden">
+      <div class="card">
+        <h2 class="card-title">ศูนย์รวมโปรโมชั่น</h2>
+        <div class="promo-grid">
+          <div class="promo-box shimmer-host">
+            <div style="font-weight:800;color:var(--cyan)">โปรต้อนรับสมาชิกใหม่</div>
+            <div style="font-size:12px;color:var(--muted);margin:6px 0 10px">แนบหมายเหตุโปรโมชั่นในโพยแรกได้ทันที</div>
+            <button type="button" class="btn-cyan" onclick="usePromo('โปรต้อนรับสมาชิกใหม่')">เลือกใช้โปรนี้</button>
+          </div>
+          <div class="promo-box shimmer-host">
+            <div style="font-weight:800;color:var(--pink-purple)">คืนยอดเสียประจำงวด</div>
+            <div style="font-size:12px;color:var(--muted);margin:6px 0 10px">ดูยอดสุทธิรายงวดและเคลียร์ยอดในหน้าแอดมิน</div>
+            <button type="button" class="btn-neon-pink" onclick="usePromo('โปรคืนยอดเสียประจำงวด')">เลือกใช้โปรนี้</button>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="form-row">
-        <div>
-          <label for="walletAccountNoInput">เลขบัญชีผู้โอน / ผู้รับถอน</label>
-          <input id="walletAccountNoInput" type="text" placeholder="กรอกเลขบัญชี" />
+    <div id="viewAdmin" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">ออกผลรางวัล &amp; คำนวณยอด</h3>
+          <div class="field"><label>3 ตัวบน</label><input id="resTop" style="width:100%" /></div>
+          <div class="field"><label>2 ตัวล่าง</label><input id="res2Down" style="width:100%" /></div>
+          <div class="field"><label>3 ตัวหน้า (คั่นด้วยลูกน้ำ)</label><input id="res3Front" style="width:100%" /></div>
+          <div class="field"><label>3 ตัวล่าง (คั่นด้วยลูกน้ำ)</label><input id="res3Back" style="width:100%" /></div>
+          <button type="button" class="btn-green" onclick="settleDraw()">บันทึกผลรางวัลและคำนวณ</button>
         </div>
-        <div>
-          <label for="walletAccountNameInput">ชื่อบัญชีผู้โอน / ผู้รับถอน</label>
-          <input id="walletAccountNameInput" type="text" placeholder="กรอกชื่อบัญชี" />
+        <div class="card">
+          <h3 class="card-title">บันทึกการจ่าย / เคลียร์ยอดบัญชี</h3>
+          <div class="field"><label>User ID</label><input id="payUserId" type="number" value="1" style="width:100%" /></div>
+          <div class="field"><label>ยอดที่จ่าย/เคลียร์</label><input id="payAmount" type="number" value="0" style="width:100%" /></div>
+          <div class="field"><label>หมายเหตุ</label><input id="payNote" value="โอนเคลียร์ยอด" style="width:100%" /></div>
+          <div class="row">
+            <button type="button" class="btn-gold" onclick="settlePayment()">ยืนยันเคลียร์ยอด</button>
+            <button type="button" class="btn-outline" onclick="loadLedgerByUser()">ดูบัญชีรายบุคคล</button>
+          </div>
+          <div id="adminBox" class="msg-box" style="margin-top:12px">ผลลัพธ์แอดมิน</div>
         </div>
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-          <input id="adminBypassCheck" type="checkbox" style="width:auto;" />
-          <span>โหมด Bypass ตรวจสอบบัญชี (สำหรับแอดมิน / ทดสอบระบบ)</span>
-        </label>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn" data-close="walletModal">ยกเลิก</button>
-        <button id="submitWalletBtn" type="button" class="btn btn-emerald">ยืนยันรายการ</button>
       </div>
     </div>
   </div>
 
   <script>
-    const API_ROUTES = {
-      summary: (drawId) => /api/draws/${encodeURIComponent(drawId)}/summary,
-      login: "/api/auth/login",
-      register: "/api/auth/register",
-      slips: "/api/slips",
-      deposit: "/api/deposits",
-      withdraw: "/api/withdrawals",
-      publishResult: "/api/admin/results",
-      settleDraw: "/api/admin/settle",
-      health: "/api/health"
-    };
+    var MARKETS = [
+      { cat: "หวยยี่กี", name: "จับยี่กี VIP รอบที่ 12", drawId: 1, rate: "ตามตาราง bet_types", time: "เปิดรับแทง" },
+      { cat: "หวยยี่กี", name: "จับยี่กี ราย 15 นาที", drawId: 2, rate: "ตามตาราง bet_types", time: "เปิดรับแทง" },
+      { cat: "หวยฮานอย", name: "หวยฮานอยพิเศษ", drawId: 3, rate: "ตามตาราง bet_types", time: "17:00 น." },
+      { cat: "หวยฮานอย", name: "หวยฮานอยปกติ", drawId: 4, rate: "ตามตาราง bet_types", time: "18:00 น." },
+      { cat: "หวยฮานอย", name: "หวยฮานอย VIP", drawId: 5, rate: "ตามตาราง bet_types", time: "19:00 น." },
+      { cat: "หวยหุ้น", name: "หวยหุ้นนิเคอิ / ฮั่งเส็ง / ดาวโจนส์", drawId: 6, rate: "ตามตาราง bet_types", time: "ตามรอบตลาด" },
+      { cat: "หวยไทย", name: "หวยรัฐบาลไทย / หวยใต้ดิน", drawId: 1, rate: "ตามตาราง bet_types", time: "งวด 1 และ 16" },
+      { cat: "หวยลาว", name: "หวยลาวพัฒนา / ลาว VIP", drawId: 7, rate: "ตามตาราง bet_types", time: "20:00 / 21:00 น." }
+    ];
+    var activeCategory = "ทั้งหมด";
+    var authToken = localStorage.getItem("lottery_token") || "";
+    var selectedNums = {};
 
-    const state = {
-      betType: "2up",
-      selectedNumbers: new Set(),
-      walletMode: "deposit",
-      authMode: "login",
-      isAdmin: false,
-      user: null,
-      token: localStorage.getItem("rl_token") || ""
-    };
-
-    const $ = (id) => document.getElementById(id);
-
-    function appendLog(title, data) {
-      const time = new Date().toLocaleTimeString("th-TH");
-      const text = typeof data === "string" ? data : JSON.stringify(data, null, 2);
-      $("statusLog").textContent = [${time}] ${title}\n${text}\n\n + $("statusLog").textContent;
+    function authHeaders() {
+      var h = { "Content-Type": "application/json" };
+      if (authToken) h["Authorization"] = "Bearer " + authToken;
+      return h;
     }
-
-    function updateHeaderUI() {
-      const balance = state.user && typeof state.user.balance === "number"
-        ? state.user.balance.toFixed(2)
-        : "0.00";
-      const label = state.user
-        ? ${state.user.phone || state.user.username || "สมาชิก"}
-        : "ยังไม่ได้เข้าสู่ระบบ";
-      $("userStatusText").textContent = สถานะ: ${label} | ยอดเงินคงเหลือ: ${balance} บาท;
-      $("logoutBtn").classList.toggle("hidden", !state.user && !state.token);
-      $("adminPanel").classList.toggle("hidden", !state.isAdmin);
+    function showOut(data) {
+      document.getElementById("outputBox").textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
     }
-
-    function syncNumberInputFromSet() {
-      const sorted = Array.from(state.selectedNumbers).sort();
-      $("manualNumberInput").value = sorted.join(", ");
-      document.querySelectorAll(".num-btn").forEach((btn) => {
-        btn.classList.toggle("selected", state.selectedNumbers.has(btn.dataset.num));
+    function openRegister() {
+      document.getElementById("registerModal").classList.remove("hidden");
+    }
+    function closeRegister() {
+      document.getElementById("registerModal").classList.add("hidden");
+    }
+    function submitRegister() {
+      var username = document.getElementById("regUser").value.trim();
+      var displayName = document.getElementById("regName").value.trim() || username;
+      var password = document.getElementById("regPass").value;
+      if (!username || !password) {
+        document.getElementById("regMsg").textContent = "กรุณากรอก Username และ Password ให้ครบครับ";
+        return;
+      }
+      var payload = { username: username, password: password, name: displayName, displayName: displayName };
+      fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) {
+        if (r.status === 404) {
+          return fetch("/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        return r;
+      })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+      .then(function(res) {
+        document.getElementById("regMsg").textContent = JSON.stringify(res.d, null, 2);
+        if (res.ok) {
+          document.getElementById("loginUser").value = username;
+          document.getElementById("loginPass").value = password;
+          var newId = res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id));
+          if (newId) document.getElementById("userIdInput").value = newId;
+          document.getElementById("authStatus").textContent = "สมัครแล้ว: " + username;
+        }
+      })
+      .catch(function(err) {
+        document.getElementById("regMsg").textContent = "Register error: " + err.message;
       });
     }
-
-    function parseSelectedNumbers() {
-      const raw = $("manualNumberInput").value || "";
-      const list = raw
-        .split(/[\s,]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      return Array.from(new Set(list));
+    function switchTab(tab) {
+      document.getElementById("tabLobby").classList.toggle("active", tab === "lobby");
+      document.getElementById("tabPromos").classList.toggle("active", tab === "promos");
+      document.getElementById("tabAdmin").classList.toggle("active", tab === "admin");
+      document.getElementById("viewLobby").classList.toggle("hidden", tab !== "lobby");
+      document.getElementById("viewPromos").classList.toggle("hidden", tab !== "promos");
+      document.getElementById("viewAdmin").classList.toggle("hidden", tab !== "admin");
     }
+    function filterCategory(cat, el) {
+      activeCategory = cat;
+      switchTab("lobby");
+      var pills = document.querySelectorAll("#catPills .pill");
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle("active", el ? pills[i] === el : pills[i].textContent.trim() === cat);
+      }
+      renderMarkets();
+    }
+    function renderMarkets() {
+      var tbody = document.getElementById("lotteryMarketTable");
+      tbody.innerHTML = "";
+      for (var i = 0; i < MARKETS.length; i++) {
+        var m = MARKETS[i];
+        if (activeCategory !== "ทั้งหมด" && m.cat !== activeCategory) continue;
+        var tr = document.createElement("tr");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-cyan";
+        btn.style.cssText = "padding:5px 10px;font-size:12px";
+        btn.textContent = "แทงงวดนี้";
+        btn.onclick = (function(id, title) {
+          return function() { selectMarket(id, title); };
+        })(m.drawId, m.cat + " - " + m.name);
 
-    function buildNumPad() {
-      const pad = $("numPad");
-      pad.innerHTML = "";
-      for (let i = 0; i < 100; i++) {
-        const num = String(i).padStart(2, "0");
-        const btn = document.createElement("button");
+        tr.innerHTML =
+          "<td><strong>" + m.cat + "</strong></td>" +
+          "<td>" + m.name + "</td>" +
+          "<td>#" + m.drawId + "</td>" +
+          "<td style='color:var(--pink-purple);font-weight:700'>" + m.rate + "</td>" +
+          "<td>" + m.time + "</td>" +
+          "<td></td>";
+        tr.lastElementChild.appendChild(btn);
+        tbody.appendChild(tr);
+      }
+    }
+    function selectMarket(drawId, label) {
+      document.getElementById("drawIdInput").value = drawId;
+      document.getElementById("drawInfo").textContent = "งวดที่เลือก: #" + drawId + " (" + label + ")";
+      loadSummary();
+      jumpToBet();
+    }
+    function jumpToBet() {
+      switchTab("lobby");
+      document.getElementById("betSection").scrollIntoView({ behavior: "smooth" });
+    }
+    function usePromo(note) {
+      document.getElementById("customerNoteInput").value = note;
+      jumpToBet();
+    }
+    function buildGrid() {
+      var wrap = document.getElementById("grid0099");
+      wrap.innerHTML = "";
+      for (var i = 0; i < 100; i++) {
+        var num = (i < 10 ? "0" : "") + i;
+        var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "num-btn";
-        btn.dataset.num = num;
         btn.textContent = num;
-        btn.addEventListener("click", () => {
-          if (state.selectedNumbers.has(num)) {
-            state.selectedNumbers.delete(num);
-          } else {
-            state.selectedNumbers.add(num);
-          }
-          syncNumberInputFromSet();
-        });
-        pad.appendChild(btn);
+        btn.setAttribute("data-num", num);
+        btn.onclick = (function(n, b) { return function() { toggleNum(n, b); }; })(num, btn);
+        wrap.appendChild(btn);
       }
     }
-
-    async function apiFetch(url, options = {}) {
-      const headers = Object.assign(
-        { "Content-Type": "application/json" },
-        options.headers || {}
-      );
-      if (state.token) {
-        headers["Authorization"] = Bearer ${state.token};
-      }
-      const res = await fetch(url, Object.assign({}, options, { headers }));
-      const contentType = res.headers.get("content-type") || "";
-      const payload = contentType.includes("application/json")
-        ? await res.json().catch(() => ({}))
-        : await res.text();
-      if (!res.ok) {
-        throw new Error(typeof payload === "string" ? payload : (payload.message || payload.error || HTTP ${res.status}));
-      }
-      return payload;
+    function toggleNum(num, btn) {
+      if (selectedNums[num]) { delete selectedNums[num]; btn.classList.remove("selected"); }
+      else { selectedNums[num] = true; btn.classList.add("selected"); }
+      syncRawTextFromSelected();
     }
-
-    async function loadDrawSummary() {
-      const drawId = $("drawIdInput").value || "1";
-      try {
-        const data = await apiFetch(API_ROUTES.summary(drawId));
-        $("statTotalBet").textContent = Number(data.totalBet || 0).toFixed(2);
-        $("statSlipCount").textContent = String(data.slipCount ?? (data.slips ? data.slips.length : 0));
-        $("statResult").textContent = data.resultText || data.result || "-";
-
-        const slips = Array.isArray(data.slips) ? data.slips : [];
-        if (slips.length === 0) {
-          $("slipsList").innerHTML = <div class="slip-item"><span>ยังไม่มีรายการโพยในงวดที่ ${drawId}</span></div>;
+    function selectDouble() {
+      clearSelected();
+      for (var i = 0; i < 10; i++) {
+        var num = "" + i + i;
+        selectedNums[num] = true;
+        var btn = document.querySelector('.num-btn[data-num="' + num + '"]');
+        if (btn) btn.classList.add("selected");
+      }
+      syncRawTextFromSelected();
+    }
+    function clearSelected() {
+      selectedNums = {};
+      var sel = document.querySelectorAll(".num-btn.selected");
+      for (var i = 0; i < sel.length; i++) sel[i].classList.remove("selected");
+      document.getElementById("rawTextInput").value = "";
+    }
+    function syncRawTextFromSelected() {
+      var amt = Number(document.getElementById("betAmount").value || 20);
+      var mode = document.getElementById("betMode").value;
+      var lines = [];
+      for (var n in selectedNums) {
+        if (!selectedNums.hasOwnProperty(n)) continue;
+        if (mode === "บนxล่าง") {
+          lines.push(n + " บน " + amt);
+          lines.push(n + " ล่าง " + amt);
+        } else if (mode === "บน") {
+          lines.push(n + " บน " + amt);
+        } else if (mode === "ล่าง") {
+          lines.push(n + " ล่าง " + amt);
+        } else if (mode === "3ตัวโต๊ด") {
+          lines.push(n + " โต๊ด " + amt);
         } else {
-          $("slipsList").innerHTML = slips.map((s) => `
-            <div class="slip-item">
-              <div>
-                <strong>${s.betType || "-"}</strong> : ${Array.isArray(s.numbers) ? s.numbers.join(", ") : (s.number || "-")}
-              </div>
-              <div>${Number(s.amount || 0).toFixed(2)} บาท</div>
-            </div>
-          `).join("");
+          lines.push(n + " บน " + amt);
         }
-        appendLog(โหลดข้อมูลงวดที่ ${drawId} สำเร็จ, data);
-      } catch (err) {
-        appendLog(โหลดข้อมูลงวดที่ ${drawId} ไม่สำเร็จ, err.message);
       }
+      document.getElementById("rawTextInput").value = lines.join("\n");
     }
+    document.getElementById("betAmount").addEventListener("input", syncRawTextFromSelected);
+    document.getElementById("betMode").addEventListener("change", syncRawTextFromSelected);
 
-    function setAuthMode(mode) {
-      state.authMode = mode;
-      $("modeLoginTab").classList.toggle("active", mode === "login");
-      $("modeRegisterTab").classList.toggle("active", mode === "register");
-      $("registerBankFields").classList.toggle("hidden", mode !== "register");
-      $("authModalTitle").textContent = mode === "login"
-        ? "เข้าสู่ระบบสมาชิก"
-        : "สมัครสมาชิก + ผูกบัญชีธนาคาร";
+    function doLogin() {
+      var username = document.getElementById("loginUser").value.trim();
+      var password = document.getElementById("loginPass").value;
+      fetch("/api/auth/login", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:username, password:password}) })
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){
+        if (!res.ok) return showOut(res.d);
+        if (res.d.token) { authToken = res.d.token; localStorage.setItem("lottery_token", authToken); }
+        document.getElementById("authStatus").textContent = "ล็อกอินแล้ว: " + username;
+        showOut(res.d);
+      }).catch(function(err){ showOut("Login error: " + err.message); });
     }
-
-    function openWalletModal(mode) {
-      state.walletMode = mode;
-      $("walletModalTitle").textContent = mode === "deposit" ? "ฝากเงินเข้าระบบ" : "แจ้งถอนเงิน";
-      $("webReceiveAccountBox").classList.toggle("hidden", mode !== "deposit");
-
-      const bound = state.user && state.user.bankAccount ? state.user.bankAccount : null;
-      if (bound) {
-        $("boundAccountBox").textContent =
-          บัญชีที่ผูกไว้: ${bound.bankName || ""} | เลขที่ ${bound.accountNo || ""} | ชื่อบัญชี ${bound.accountName || ""};
-        if (!$("walletBankInput").value) $("walletBankInput").value = bound.bankName || "";
-        if (!$("walletAccountNoInput").value) $("walletAccountNoInput").value = bound.accountNo || "";
-        if (!$("walletAccountNameInput").value) $("walletAccountNameInput").value = bound.accountName || "";
-      } else {
-        $("boundAccountBox").textContent = "บัญชีที่ผูกไว้: ยังไม่ได้ผูกบัญชี (สามารถเปิดโหมด Bypass หากเป็นแอดมิน/ทดสอบ)";
-      }
-      $("walletModal").classList.remove("hidden");
-    }
-
-    function checkAdminRouteQuery() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("tab") === "admin" || window.location.hash === "#admin") {
-        state.isAdmin = true;
-        updateHeaderUI();
-      }
-    }
-
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        $(btn.dataset.close).classList.add("hidden");
-      });
-    });
-
-    document.querySelectorAll("#betTypeTabs .tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#betTypeTabs .tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.betType = btn.dataset.type;
-      });
-    });
-
-    $("manualNumberInput").addEventListener("input", () => {
-      const list = parseSelectedNumbers().filter(👎 => /^\d{2}$/.test(n));
-      state.selectedNumbers = new Set(list);
-      document.querySelectorAll(".num-btn").forEach((btn) => {
-        btn.classList.toggle("selected", state.selectedNumbers.has(btn.dataset.num));
-      });
-    });
-
-    $("clearSelectionBtn").addEventListener("click", () => {
-      state.selectedNumbers.clear();
-      $("manualNumberInput").value = "";
-      syncNumberInputFromSet();
-    });
-
-    $("reloadDrawBtn").addEventListener("click", loadDrawSummary);
-
-    $("openAuthBtn").addEventListener("click", () => {
-      setAuthMode("login");
-      $("authModal").classList.remove("hidden");
-    });
-
-    $("modeLoginTab").addEventListener("click", () => setAuthMode("login"));
-    $("modeRegisterTab").addEventListener("click", () => setAuthMode("register"));
-
-    $("logoutBtn").addEventListener("click", () => {
-      state.token = "";
-      state.user = null;
-      localStorage.removeItem("rl_token");
-      updateHeaderUI();
-      appendLog("ออกจากระบบแล้ว", "เคลียร์ Token เรียบร้อย");
-    });
-
-    $("submitAuthBtn").addEventListener("click", async () => {
-      const phone = $("authPhoneInput").value.trim();
-      const password = $("authPassInput").value;
-      if (!phone || !password) {
-        appendLog("แจ้งเตือน", "กรุณากรอกเบอร์โทร/ชื่อผู้ใช้ และรหัสผ่าน");
-        return;
-      }
-
-      const body = state.authMode === "register"
-        ? {
-            phone,
-            password,
-            bankAccount: {
-              bankName: $("regBankNameInput").value,
-              accountNo: $("regAccountNoInput").value.trim(),
-              accountName: $("regAccountNameInput").value.trim()
-            }
+    function loadSummary() {
+      var drawId = Number(document.getElementById("drawIdInput").value || 1);
+      fetch("/api/draws/" + drawId + "/summary", { headers:authHeaders() })
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){
+        if (!res.ok) return showOut(res.d);
+        var t = res.d.totals || {};
+        document.getElementById("stSlips").textContent = t.slipCount || 0;
+        document.getElementById("stGross").textContent = Number(t.grossAmount || 0).toLocaleString();
+        document.getElementById("stDisc").textContent = Number(t.discountAmount || 0).toLocaleString();
+        document.getElementById("stNet").textContent = Number(t.netAmount || 0).toLocaleString();
+        document.getElementById("stWin").textContent = Number(t.winAmount || t.payoutAmount || 0).toLocaleString();
+        if (res.d.draw) document.getElementById("drawInfo").textContent = "งวดที่ " + res.d.draw.id + " | สถานะ: " + (res.d.draw.status || "-");
+        var tbody = document.getElementById("slipsTable");
+        tbody.innerHTML = "";
+        var slips = res.d.slips || [];
+        for (var i = 0; i < slips.length; i++) {
+          var s = slips[i];
+          var isCancel = s.status === "cancelled" || s.cancelled_at;
+          var tr = document.createElement("tr");
+          tr.innerHTML = "<td>#" + s.id + "</td><td>" + (s.user_id || "-") + "</td><td>" + (s.raw_text || s.rawText || "-") + "</td><td>" + Number(s.net_amount || s.gross_amount || 0).toLocaleString() + "</td><td>" + (s.status || "active") + "</td><td></td>";
+          if (isCancel) {
+            tr.lastElementChild.textContent = "-";
+          } else {
+            var cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "btn-red";
+            cBtn.style.cssText = "padding:4px 8px;font-size:12px";
+            cBtn.textContent = "ยกเลิก";
+            cBtn.onclick = (function(sid) { return function() { cancelSlip(sid); }; })(s.id);
+            tr.lastElementChild.appendChild(cBtn);
           }
-        : { phone, password };
-
-      const endpoint = state.authMode === "register" ? API_ROUTES.register : API_ROUTES.login;
-      try {
-        const res = await apiFetch(endpoint, {
-          method: "POST",
-          body: JSON.stringify(body)
-        });
-        if (res.token) {
-          state.token = res.token;
-          localStorage.setItem("rl_token", res.token);
+          tbody.appendChild(tr);
         }
-        state.user = res.user || { phone, balance: res.balance ?? 0, bankAccount: body.bankAccount };
-        updateHeaderUI();
-        $("authModal").classList.add("hidden");
-        appendLog(state.authMode === "register" ? "สมัครสมาชิกสำเร็จ" : "เข้าสู่ระบบสำเร็จ", res);
-      } catch (err) {
-        appendLog("การยืนยันตัวตนไม่สำเร็จ", err.message);
-      }
-    });
+      }).catch(function(err){ showOut("Load summary error: " + err.message); });
+    }
+    function submitSlip() {
+      var drawId = Number(document.getElementById("drawIdInput").value || 1);
+      var userId = Number(document.getElementById("userIdInput").value || 1);
+      var rawText = document.getElementById("rawTextInput").value.trim();
+      var customerNote = document.getElementById("customerNoteInput").value.trim() || null;
+      if (!rawText) return showOut("กรุณาเลือกเลขหรือพิมพ์รายการโพยก่อนครับ");
+      fetch("/api/slips", { method:"POST", headers:authHeaders(), body:JSON.stringify({drawId:drawId, userId:userId, rawText:rawText, customerNote:customerNote}) })
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){ showOut(res.d); if (res.ok) loadSummary(); })
+      .catch(function(err){ showOut("Submit error: " + err.message); });
+    }
+    function cancelSlip(slipId) {
+      fetch("/api/slips/" + slipId + "/cancel", { method:"PATCH", headers:authHeaders() })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ showOut(d); loadSummary(); })
+      .catch(function(err){ showOut("Cancel error: " + err.message); });
+    }
+    function settleDraw() {
+      var drawId = Number(document.getElementById("drawIdInput").value || 1);
+      var resultTop = document.getElementById("resTop").value.trim();
+      var result2Down = document.getElementById("res2Down").value.trim();
+      var result3Front = document.getElementById("res3Front").value.split(",").map(function(x){return x.trim();}).filter(Boolean);
+      var result3Back = document.getElementById("res3Back").value.split(",").map(function(x){return x.trim();}).filter(Boolean);
+      fetch("/api/draws/" + drawId + "/settle", { method:"POST", headers:authHeaders(), body:JSON.stringify({resultTop:resultTop, result2Down:result2Down, result3Front:result3Front, result3Back:result3Back}) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); loadSummary(); })
+      .catch(function(err){ document.getElementById("adminBox").textContent = "Settle error: " + err.message; });
+    }
+    function settlePayment() {
+      var drawId = Number(document.getElementById("drawIdInput").value || 1);
+      var userId = Number(document.getElementById("payUserId").value || 1);
+      var paidAmount = Number(document.getElementById("payAmount").value || 0);
+      var note = document.getElementById("payNote").value.trim() || "โอนเคลียร์ยอด";
+      fetch("/api/ledger/settle-payment", { method:"POST", headers:authHeaders(), body:JSON.stringify({userId:userId, drawId:drawId, paidAmount:paidAmount, note:note}) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); })
+      .catch(function(err){ document.getElementById("adminBox").textContent = "Payment error: " + err.message; });
+    }
+    function loadLedgerByUser() {
+      var userId = Number(document.getElementById("payUserId").value || 1);
+      fetch("/api/ledger/" + userId, { headers:authHeaders() })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); })
+      .catch(function(err){ document.getElementById("adminBox").textContent = "Ledger error: " + err.message; });
+    }
 
-    $("openDepositBtn").addEventListener("click", () => openWalletModal("deposit"));
-    $("openWithdrawBtn").addEventListener("click", () => openWalletModal("withdraw"));
-
-    $("submitWalletBtn").addEventListener("click", async () => {
-      const bankName = $("walletBankInput").value.trim();
-      const accountNo = $("walletAccountNoInput").value.trim();
-      const accountName = $("walletAccountNameInput").value.trim();
-      const amount = Number($("walletAmountInput").value || 0);
-      const bypass = $("adminBypassCheck").checked;
-
-      if (!amount || amount <= 0) {
-        appendLog("แจ้งเตือน", "กรุณาระบุจำนวนเงินให้ถูกต้อง");
-        return;
-      }
-
-      const bound = state.user && state.user.bankAccount ? state.user.bankAccount : null;
-      if (!bypass && bound) {
-        if (
-          (bound.accountNo && bound.accountNo.trim() !== accountNo) ||
-          (bound.accountName && bound.accountName.trim() !== accountName)
-        ) {
-          appendLog("ปฏิเสธรายการ", "ชื่อบัญชีหรือเลขบัญชีไม่ตรงกับบัญชีที่ผูกไว้ตอนสมัครสมาชิก");
-          return;
-        }
-      }
-
-      const endpoint = state.walletMode === "deposit" ? API_ROUTES.deposit : API_ROUTES.withdraw;
-      try {
-        const res = await apiFetch(endpoint, {
-          method: "POST",
-          body: JSON.stringify({
-            amount,
-            bankName,
-            accountNo,
-            accountName,
-            bypassBankCheck: bypass
-          })
-        });
-        if (typeof res.balance === "number") {
-          state.user = Object.assign({}, state.user || {}, { balance: res.balance });
-        }
-        updateHeaderUI();
-        $("walletModal").classList.add("hidden");
-        appendLog(state.walletMode === "deposit" ? "ส่งคำขอฝากเงินสำเร็จ" : "ส่งคำขอถอนเงินสำเร็จ", res);
-      } catch (err) {
-        appendLog("ทำรายการฝาก-ถอนไม่สำเร็จ", err.message);
-      }
-    });
-
-    $("submitSlipBtn").addEventListener("click", async () => {
-      const numbers = parseSelectedNumbers();
-      const amount = Number($("betAmountInput").value || 0);
-      const drawId = Number($("drawIdInput").value || 1);
-
-      if (numbers.length === 0 || amount <= 0) {
-        appendLog("แจ้งเตือน", "กรุณาเลือกเลขและกรอกจำนวนเงินก่อนส่งโพย");
-        return;
-      }
-
-      try {
-        const res = await apiFetch(API_ROUTES.slips, {
-          method: "POST",
-          body: JSON.stringify({
-            drawId,
-            betType: state.betType,
-            numbers,
-            amount
-          })
-        });
-        if (typeof res.balance === "number" && state.user) {
-          state.user.balance = res.balance;
-          updateHeaderUI();
-        }
-        appendLog("ส่งโพยสำเร็จ", res);
-        await loadDrawSummary();
-      } catch (err) {
-        appendLog("ส่งโพยไม่สำเร็จ", err.message);
-      }
-    });
-
-    $("switchAdminBtn").addEventListener("click", () => {
-      state.isAdmin = !state.isAdmin;
-      updateHeaderUI();
-      appendLog("โหมดแอดมิน", state.isAdmin ? "เปิดใช้งานแผงควบคุมแอดมิน" : "ซ่อนแผงควบคุมแอดมิน");
-    });
-
-    $("publishResultBtn").addEventListener("click", async () => {
-      const drawId = Number($("drawIdInput").value || 1);
-      const payload = {
-        drawId,
-        twoUp: $("win2UpInput").value.trim(),
-        twoDown: $("win2DownInput").value.trim(),
-        threeUp: $("win3UpInput").value.trim(),
-        payoutRate: Number($("payoutRateInput").value || 90)
-      };
-      try {
-        const res = await apiFetch(API_ROUTES.publishResult, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
-        appendLog("ประกาศผลรางวัลสำเร็จ", res);
-        await loadDrawSummary();
-      } catch (err) {
-        appendLog("ประกาศผลรางวัลไม่สำเร็จ", err.message);
-      }
-    });
-
-    $("settleDrawBtn").addEventListener("click", async () => {
-      const drawId = Number($("drawIdInput").value || 1);
-      try {
-        const res = await apiFetch(API_ROUTES.settleDraw, {
-          method: "POST",
-          body: JSON.stringify({ drawId })
-        });
-        appendLog("เคลียร์ยอดงวดสำเร็จ", res);
-        await loadDrawSummary();
-      } catch (err) {
-        appendLog("เคลียร์ยอดงวดไม่สำเร็จ", err.message);
-      }
-    });
-
-    $("checkApiBtn").addEventListener("click", async () => {
-      const drawId = $("drawIdInput").value || "1";
-      const targets = [
-        ["health", API_ROUTES.health],
-        ["summary", API_ROUTES.summary(drawId)],
-        ["slips", API_ROUTES.slips],
-        ["deposit", API_ROUTES.deposit],
-        ["withdraw", API_ROUTES.withdraw]
-      ];
-      const results = [];
-      for (const [name, url] of targets) {
-        try {
-          const r = await fetch(url);
-          results.push({ endpoint: name, url, httpStatus: r.status, reachable: r.ok });
-        } catch (err) {
-          results.push({ endpoint: name, url, httpStatus: 0, reachable: false, error: err.message });
-        }
-      }
-      appendLog("ผลตรวจสอบ API หลังบ้าน", { endpoints: results });
-    });
-
-    (function initInstallButton() {
-      const btn = $("installAppBtn");
-      const sub = $("installAppSub");
-      if (!btn) return;
-
-      let deferredPrompt = null;
-      const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
-
-      function setInstalledState() {
-        btn.classList.add("is-installed");
-        if (sub) sub.textContent = "ติดตั้งแล้ว";
-      }
-
-      if (isStandalone) {
-        setInstalledState();
-      } else if (isIOS && sub) {
-        sub.textContent = "กดแชร์ → เพิ่มที่โฮม";
-      }
-
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        if (sub && !isStandalone) {
-          sub.textContent = "กดเพื่อติดตั้ง";
-        }
-      });
-
-      btn.addEventListener("click", async () => {
-        if (isStandalone) {
-          alert("แอปนี้ถูกติดตั้งบนหน้าจอหลักแล้วครับ");
-          return;
-        }
-
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          if (outcome === "accepted" && sub) {
-            sub.textContent = "กำลังติดตั้ง...";
-          }
-          return;
-        }
-
-        if (isIOS) {
-          alert(
-            "วิธีติดตั้งบน iPhone / iPad:\n1. กดปุ่ม แชร์ (กล่องมีลูกศรชี้ขึ้น)\n2. เลื่อนหาและกด 'เพิ่มไปยังหน้าจอโฮม' (Add to Home Screen)"
-          );
-          return;
-        }
-
-        alert(
-          "วิธีติดตั้งแอป:\nกดเมนูมุมบนขวาของเบราว์เซอร์ (⋮) แล้วเลือก 'ติดตั้งแอป' หรือ 'เพิ่มลงในหน้าจอหลัก'"
-        );
-      });
-
-      window.addEventListener("appinstalled", () => {
-        deferredPrompt = null;
-        setInstalledState();
-      });
-    })();
-
-    buildNumPad();
-    checkAdminRouteQuery();
-    updateHeaderUI();
-    loadDrawSummary();
+    renderMarkets();
+    buildGrid();
+    if (authToken) document.getElementById("authStatus").textContent = "มี Token ในเครื่องแล้ว";
+    loadSummary();
   </script>
 </body>
 </html>
