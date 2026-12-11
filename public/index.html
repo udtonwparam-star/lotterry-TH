@@ -3,34 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROYAL LOTTO VIP — EMERALD CASINO LOBBY</title>
+  <title>ROYAL LOTTO VIP — NEON CYBER LOBBY</title>
   <style>
     :root {
-      --bg: #071411;
-      --panel: #0d221d;
-      --panel-2: #14322b;
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
+      --bg: #07080e;
+      --panel: #101322;
+      --panel-2: #171b30;
+      --cyan: #00e5ff;
+      --pink-purple: #e84cff;
+      --violet: #9d4edd;
       --gold: #ffbf00;
-      --gold-soft: #fde68a;
-      --cyan: #00d2ff;
-      --crimson: #ef4444;
-      --text: #ecfdf5;
-      --muted: #88b8a8;
-      --border: rgba(52, 211, 153, 0.25);
+      --emerald: #10b981;
+      --crimson: #ff3b6b;
+      --text: #f5f7ff;
+      --muted: #9aa3c7;
+      --border: rgba(0, 229, 255, 0.24);
     }
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 88% 8%, rgba(0, 210, 255, 0.14), transparent 38%),
-        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.28), transparent 46%),
-        radial-gradient(circle at 50% 100%, rgba(255, 191, 0, 0.08), transparent 45%),
-        linear-gradient(180deg, #091b16 0%, var(--bg) 100%);
+        radial-gradient(circle at 86% 10%, rgba(232, 76, 255, 0.18), transparent 38%),
+        radial-gradient(circle at 14% 4%, rgba(0, 229, 255, 0.20), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(157, 78, 221, 0.14), transparent 48%),
+        linear-gradient(180deg, #090b14 0%, var(--bg) 100%);
       color: var(--text);
     }
-
-    /* วิบวับสไลด์เลื่อนโชว์ (Shimmer + Slide) */
     @keyframes shimmerSweep {
       0% { transform: translateX(-140%) skewX(-20deg); }
       100% { transform: translateX(260%) skewX(-20deg); }
@@ -39,10 +37,7 @@
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
-    .shimmer-host {
-      position: relative;
-      overflow: hidden;
-    }
+    .shimmer-host { position: relative; overflow: hidden; }
     .shimmer-host::after {
       content: "";
       position: absolute;
@@ -51,46 +46,44 @@
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.14),
-        rgba(255, 215, 90, 0.22),
+        rgba(0, 229, 255, 0.16),
+        rgba(232, 76, 255, 0.22),
         transparent
       );
       animation: shimmerSweep 3.6s infinite;
       pointer-events: none;
     }
-
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(7, 20, 17, 0.94);
+      background: rgba(7, 8, 14, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex; flex-wrap: wrap; gap: 10px;
       align-items: center; justify-content: space-between;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-chip {
       width: 40px; height: 40px; border-radius: 11px;
-      background: linear-gradient(135deg, #10b981, #047857);
-      border: 1px solid rgba(255, 191, 0, 0.65);
-      color: var(--gold); font-weight: 900; font-size: 15px;
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #07080e; font-weight: 900; font-size: 15px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 18px rgba(232, 76, 255, 0.45);
     }
-    .brand { font-size: 19px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; text-shadow: 0 2px 12px rgba(255, 191, 0, 0.25); }
-    .brand-sub { font-size: 11px; color: var(--emerald-bright); }
-
+    .brand { font-size: 19px; font-weight: 800; color: var(--cyan); letter-spacing: 0.5px; text-shadow: 0 0 14px rgba(0, 229, 255, 0.35); }
+    .brand-sub { font-size: 11px; color: var(--pink-purple); font-weight: 700; }
     .slide-bar {
-      background: linear-gradient(90deg, #08221b, #10372d, #08221b);
-      border-bottom: 1px solid rgba(255, 191, 0, 0.25);
+      background: linear-gradient(90deg, #0d1020, #1c122e, #0d1020);
+      border-bottom: 1px solid rgba(232, 76, 255, 0.32);
       padding: 7px 16px;
       display: flex; align-items: center; gap: 10px;
       overflow: hidden;
     }
     .slide-badge {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #091713; font-weight: 900; font-size: 11px;
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      color: #07080e; font-weight: 900; font-size: 11px;
       padding: 2px 9px; border-radius: 999px; flex-shrink: 0;
     }
     .slide-track-wrap { overflow: hidden; flex: 1; white-space: nowrap; }
@@ -99,33 +92,37 @@
       padding-left: 12px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--gold-soft);
+      color: #f5d0fe;
       animation: slideMarquee 18s linear infinite;
     }
     .slide-text:hover { animation-play-state: paused; }
-
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, select, textarea, button {
       background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 8px;
       padding: 8px 12px; font-size: 13px;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--emerald-bright);
-      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+      border-color: var(--pink-purple);
+      box-shadow: 0 0 0 2px rgba(232, 76, 255, 0.25);
     }
     button { cursor: pointer; font-weight: 700; transition: 0.15s; }
     button:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #081713; border: none;
-      box-shadow: 0 4px 16px rgba(255, 191, 0, 0.28);
-    }
     .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #051218; border: none;
-      box-shadow: 0 4px 14px rgba(0, 210, 255, 0.22);
+      background: linear-gradient(135deg, var(--cyan), #0099ff);
+      color: #061018; border: none;
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.3);
+    }
+    .btn-neon-pink {
+      background: linear-gradient(135deg, var(--pink-purple), var(--violet));
+      color: #ffffff; border: none;
+      box-shadow: 0 4px 16px rgba(232, 76, 255, 0.35);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #0b0d14; border: none;
+      box-shadow: 0 4px 14px rgba(255, 191, 0, 0.25);
     }
     .btn-green {
       background: linear-gradient(135deg, #10b981, #059669);
@@ -133,103 +130,111 @@
     }
     .btn-red { background: var(--crimson); color: #fff; border: none; }
     .btn-outline {
-      background: rgba(16, 185, 129, 0.09);
-      border: 1px solid var(--gold);
-      color: var(--gold);
+      background: rgba(232, 76, 255, 0.08);
+      border: 1px solid var(--pink-purple);
+      color: #f5b8ff;
     }
-
     .container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 56px; }
-
     .hero-banner {
-      background: linear-gradient(125deg, #0f2f27 0%, #091e19 52%, #172e1e 100%);
-      border: 1px solid rgba(255, 191, 0, 0.38);
+      background: linear-gradient(125deg, #14182e 0%, #0b0e1a 52%, #241133 100%);
+      border: 1px solid rgba(232, 76, 255, 0.42);
       border-radius: 15px;
       padding: 18px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .vip-tag {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--emerald-bright);
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
       margin-bottom: 6px;
     }
-
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { background: var(--panel); border: 1px solid var(--border); }
+    .tab-btn { background: var(--panel); border: 1px solid rgba(0, 229, 255, 0.22); }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #081713;
-      border-color: var(--gold);
-      box-shadow: 0 4px 14px rgba(255, 191, 0, 0.25);
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      color: #07080e;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(232, 76, 255, 0.35);
     }
-
     .card {
-      background: linear-gradient(180deg, rgba(16, 41, 35, 0.96) 0%, rgba(11, 29, 24, 0.98) 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(19, 23, 42, 0.96) 0%, rgba(12, 15, 28, 0.98) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 13px;
       padding: 16px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .card-title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--gold); }
+    .card-title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--cyan); }
     .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .promo-box {
-      background: linear-gradient(155deg, #173a31 0%, #0e241f 100%);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: linear-gradient(155deg, #1d1636 0%, #101426 100%);
+      border: 1px solid rgba(232, 76, 255, 0.34);
       border-radius: 11px;
       padding: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
-    .pill { background: var(--panel-2); border: 1px solid var(--border); }
+    .pill { background: var(--panel-2); border: 1px solid rgba(0, 229, 255, 0.2); }
     .pill.active {
-      background: linear-gradient(135deg, var(--emerald-bright), #10b981);
-      color: #041510;
-      border-color: var(--emerald-bright);
+      background: linear-gradient(135deg, var(--cyan), var(--pink-purple));
+      color: #07080e;
+      border-color: transparent;
     }
-
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 650px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(52, 211, 153, 0.15); text-align: left; }
-    th { color: var(--emerald-bright); background: rgba(5, 17, 14, 0.65); }
-    tr:hover td { background: rgba(16, 185, 129, 0.08); }
-
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(0, 229, 255, 0.14); text-align: left; }
+    th { color: #f5b8ff; background: rgba(8, 10, 20, 0.72); }
+    tr:hover td { background: rgba(232, 76, 255, 0.08); }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .stat {
-      background: linear-gradient(160deg, #173a31 0%, #0e231e 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(160deg, #1a1834 0%, #0f1324 100%);
+      border: 1px solid rgba(0, 229, 255, 0.24);
       border-radius: 11px;
       padding: 12px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
-    .stat-v { font-size: 18px; font-weight: 800; color: var(--gold); margin-top: 4px; }
-
+    .stat-v { font-size: 18px; font-weight: 800; color: var(--cyan); margin-top: 4px; }
     .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
     @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
     .num-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0; }
     @media (max-width: 640px) { .num-grid { grid-template-columns: repeat(5, 1fr); } }
     .num-btn {
-      background: linear-gradient(180deg, #16362e 0%, #0f2520 100%);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(180deg, #191d36 0%, #101324 100%);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     }
-    .num-btn:hover { border-color: var(--gold); }
+    .num-btn:hover { border-color: var(--pink-purple); }
     .num-btn.selected {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #081713;
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(255, 191, 0, 0.35);
+      background: linear-gradient(135deg, var(--pink-purple), var(--cyan));
+      color: #07080e;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(232, 76, 255, 0.45);
+    }
+    .register-modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(4, 5, 10, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .register-box {
+      width: 100%; max-width: 420px;
+      background: linear-gradient(165deg, #181c36 0%, #0d1020 100%);
+      border: 1px solid rgba(232, 76, 255, 0.48);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 229, 255, 0.16);
     }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .field { margin-bottom: 10px; }
     .msg-box {
-      background: #06120f;
-      border: 1px solid var(--border);
+      background: #060811;
+      border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 8px;
       padding: 10px;
       font-size: 12px;
@@ -246,22 +251,48 @@
       <div class="brand-chip shimmer-host">RL</div>
       <div>
         <div class="brand">ROYAL LOTTO VIP</div>
-        <div class="brand-sub">EMERALD CASINO &amp; LOTTERY CLUB</div>
+        <div class="brand-sub">NEON CYBER &amp; LOTTERY CLUB</div>
       </div>
     </div>
     <div class="row">
       <input id="loginUser" placeholder="Username" style="width:120px" />
       <input id="loginPass" type="password" placeholder="Password" style="width:120px" />
-      <button type="button" class="btn-gold shimmer-host" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <button type="button" class="btn-cyan shimmer-host" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
       <span id="authStatus" style="font-size:12px;color:var(--muted)">ยังไม่ได้ล็อกอิน</span>
     </div>
   </header>
 
-  <div class="slide-bar">
-    <span class="slide-badge">VIP SLIDE</span>
+  <div id="registerModal" class="register-modal hidden">
+    <div class="register-box">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0;color:var(--pink-purple);font-size:17px">สมัครสมาชิกใหม่</h3>
+        <button type="button" class="btn-red" style="padding:4px 10px;font-size:12px" onclick="closeRegister()">ปิด</button>
+      </div>
+      <div class="field">
+        <label>ชื่อผู้ใช้งาน (Username)</label>
+        <input id="regUser" placeholder="เช่น vip01" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>ชื่อที่ใช้เรียก / ชื่อเล่น</label>
+        <input id="regName" placeholder="เช่น คุณบอม" style="width:100%" />
+      </div>
+      <div class="field">
+        <label>รหัสผ่าน (Password)</label>
+        <input id="regPass" type="password" placeholder="ตั้งรหัสผ่าน" style="width:100%" />
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn-neon-pink shimmer-host" style="flex:1;padding:10px" onclick="submitRegister()">ยืนยันสมัครสมาชิก</button>
+      </div>
+      <div id="regMsg" class="msg-box" style="margin-top:12px">กรอกข้อมูลเพื่อสมัครสมาชิกเข้าระบบ</div>
+    </div>
+  </div>
+
+  <div class="slide-bar shimmer-host">
+    <span class="slide-badge">NEON VIP</span>
     <div class="slide-track-wrap">
       <span class="slide-text">
-        ✦ EMERALD VIP SHOWCASE — หวยยี่กี • หวยฮานอย • หวยหุ้น • หวยไทย • หวยลาว ✦ โปรโมชั่นต้อนรับสมาชิกใหม่ &amp; คืนยอดเสียประจำงวด ✦ คำนวณยอดถูกรางวัลและเคลียร์ยอดบัญชีแบบเรียลไทม์ ✦
+        ✦ NEON CYBER SHOWCASE — หวยยี่กี • หวยฮานอย • หวยหุ้น • หวยไทย • หวยลาว ✦ สมัครสมาชิกใหม่พร้อมเข้าใช้งานได้ทันที ✦ คำนวณยอดถูกรางวัลและเคลียร์ยอดบัญชีแบบเรียลไทม์ ✦
       </span>
     </div>
   </div>
@@ -270,13 +301,14 @@
     <div class="hero-banner shimmer-host">
       <div class="row" style="justify-content:space-between">
         <div>
-          <span class="vip-tag">EMERALD LUXURY EDITION</span>
-          <h1 style="margin:0 0 6px;font-size:21px;color:var(--gold)">ศูนย์รวมหวยครบวงจร &amp; โปรโมชั่นคาสิโนสไตล์</h1>
+          <span class="vip-tag">NEON DARK &amp; PINK EDITION</span>
+          <h1 style="margin:0 0 6px;font-size:21px;color:var(--cyan)">ศูนย์รวมหวยครบวงจร &amp; โปรโมชั่น VIP</h1>
           <div style="font-size:13px;color:var(--muted)">โปรโมชั่นเด่น: สมาชิกใหม่รับโบนัสเพิ่ม • คืนยอดเสียประจำงวด • หวยยี่กี ฮานอย หุ้น ไทย ลาว</div>
         </div>
         <div class="row">
-          <button type="button" class="btn-gold shimmer-host" onclick="jumpToBet()">ไปที่แผงกดตัวเลข</button>
-          <button type="button" class="btn-cyan" onclick="switchTab('promos')">ดูโปรโมชั่น</button>
+          <button type="button" class="btn-neon-pink shimmer-host" onclick="openRegister()">สมัครสมาชิก</button>
+          <button type="button" class="btn-cyan shimmer-host" onclick="jumpToBet()">ไปที่แผงกดตัวเลข</button>
+          <button type="button" class="btn-outline" onclick="switchTab('promos')">ดูโปรโมชั่น</button>
           <button type="button" class="btn-outline" onclick="switchTab('admin')">หลังบ้านแอดมิน</button>
         </div>
       </div>
@@ -327,7 +359,7 @@
         <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดแทงรวม</div><div class="stat-v" id="stGross">0</div></div>
         <div class="stat"><div style="font-size:12px;color:var(--muted)">ส่วนลด</div><div class="stat-v" id="stDisc">0</div></div>
         <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดสุทธิ</div><div class="stat-v" id="stNet">0</div></div>
-        <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดถูกรางวัล</div><div class="stat-v" id="stWin" style="color:var(--emerald-bright)">0</div></div>
+        <div class="stat"><div style="font-size:12px;color:var(--muted)">ยอดถูกรางวัล</div><div class="stat-v" id="stWin" style="color:var(--pink-purple)">0</div></div>
       </div>
 
       <div class="grid-2">
@@ -354,7 +386,7 @@
             <label>หมายเหตุ / โปรโมชั่นที่ใช้</label>
             <input id="customerNoteInput" placeholder="เช่น โปรต้อนรับสมาชิกใหม่" style="width:100%" />
           </div>
-          <button type="button" class="btn-gold shimmer-host" style="width:100%;padding:12px" onclick="submitSlip()">ส่งโพยเข้าระบบ</button>
+          <button type="button" class="btn-neon-pink shimmer-host" style="width:100%;padding:12px" onclick="submitSlip()">ส่งโพยเข้าระบบ</button>
         </div>
 
         <div>
@@ -380,14 +412,14 @@
         <h2 class="card-title">ศูนย์รวมโปรโมชั่น</h2>
         <div class="promo-grid">
           <div class="promo-box shimmer-host">
-            <div style="font-weight:800;color:var(--gold)">โปรต้อนรับสมาชิกใหม่</div>
+            <div style="font-weight:800;color:var(--cyan)">โปรต้อนรับสมาชิกใหม่</div>
             <div style="font-size:12px;color:var(--muted);margin:6px 0 10px">แนบหมายเหตุโปรโมชั่นในโพยแรกได้ทันที</div>
-            <button type="button" class="btn-gold" onclick="usePromo('โปรต้อนรับสมาชิกใหม่')">เลือกใช้โปรนี้</button>
+            <button type="button" class="btn-cyan" onclick="usePromo('โปรต้อนรับสมาชิกใหม่')">เลือกใช้โปรนี้</button>
           </div>
           <div class="promo-box shimmer-host">
-            <div style="font-weight:800;color:var(--cyan)">คืนยอดเสียประจำงวด</div>
+            <div style="font-weight:800;color:var(--pink-purple)">คืนยอดเสียประจำงวด</div>
             <div style="font-size:12px;color:var(--muted);margin:6px 0 10px">ดูยอดสุทธิรายงวดและเคลียร์ยอดในหน้าแอดมิน</div>
-            <button type="button" class="btn-cyan" onclick="usePromo('โปรคืนยอดเสียประจำงวด')">เลือกใช้โปรนี้</button>
+            <button type="button" class="btn-neon-pink" onclick="usePromo('โปรคืนยอดเสียประจำงวด')">เลือกใช้โปรนี้</button>
           </div>
         </div>
       </div>
@@ -441,6 +473,51 @@
     function showOut(data) {
       document.getElementById("outputBox").textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
     }
+    function openRegister() {
+      document.getElementById("registerModal").classList.remove("hidden");
+    }
+    function closeRegister() {
+      document.getElementById("registerModal").classList.add("hidden");
+    }
+    function submitRegister() {
+      var username = document.getElementById("regUser").value.trim();
+      var displayName = document.getElementById("regName").value.trim() || username;
+      var password = document.getElementById("regPass").value;
+      if (!username || !password) {
+        document.getElementById("regMsg").textContent = "กรุณากรอก Username และ Password ให้ครบครับ";
+        return;
+      }
+      var payload = { username: username, password: password, name: displayName, displayName: displayName };
+      fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) {
+        if (r.status === 404) {
+          return fetch("/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        return r;
+      })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+      .then(function(res) {
+        document.getElementById("regMsg").textContent = JSON.stringify(res.d, null, 2);
+        if (res.ok) {
+          document.getElementById("loginUser").value = username;
+          document.getElementById("loginPass").value = password;
+          var newId = res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id));
+          if (newId) document.getElementById("userIdInput").value = newId;
+          document.getElementById("authStatus").textContent = "สมัครแล้ว: " + username;
+        }
+      })
+      .catch(function(err) {
+        document.getElementById("regMsg").textContent = "Register error: " + err.message;
+      });
+    }
     function switchTab(tab) {
       document.getElementById("tabLobby").classList.toggle("active", tab === "lobby");
       document.getElementById("tabPromos").classList.toggle("active", tab === "promos");
@@ -467,7 +544,7 @@
         var tr = document.createElement("tr");
         var btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-gold";
+        btn.className = "btn-cyan";
         btn.style.cssText = "padding:5px 10px;font-size:12px";
         btn.textContent = "แทงงวดนี้";
         btn.onclick = (function(id, title) {
@@ -478,7 +555,7 @@
           "<td><strong>" + m.cat + "</strong></td>" +
           "<td>" + m.name + "</td>" +
           "<td>#" + m.drawId + "</td>" +
-          "<td style='color:var(--gold);font-weight:700'>" + m.rate + "</td>" +
+          "<td style='color:var(--pink-purple);font-weight:700'>" + m.rate + "</td>" +
           "<td>" + m.time + "</td>" +
           "<td></td>";
         tr.lastElementChild.appendChild(btn);
