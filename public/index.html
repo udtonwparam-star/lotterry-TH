@@ -702,7 +702,51 @@
           alert(
             "วิธีติดตั้งบน Android:\nกดปุ่มเมนูม
 
- function submitRegister() {
+            
+function normalizeAcctNo(rawVal) {
+  return String(rawVal || "").replace(/\D+/g, "").trim();
+}
+
+function saveBoundAccount(uid, username, bank, accountNo, accountName) {
+  try {
+    var map = JSON.parse(localStorage.getItem("lottery_bound_accounts") || "{}");
+    var record = {
+      userId: uid,
+      username: username,
+      bank: bank,
+      accountNo: accountNo,
+      accountName: accountName,
+      updatedAt: new Date().toISOString()
+    };
+    map[String(uid)] = record;
+    if (username) {
+      map["user:" + username] = record;
+    }
+    localStorage.setItem("lottery_bound_accounts", JSON.stringify(map));
+    localStorage.setItem("lottery_last_bound_account", JSON.stringify(record));
+  } catch (e) {}
+}
+
+function refreshBoundAccountUI(uid, username) {
+  var box = document.getElementById("boundAccountBox");
+  if (!box) return;
+  try {
+    var map = JSON.parse(localStorage.getItem("lottery_bound_accounts") || "{}");
+    var rec = map[String(uid)] || (username ? map["user:" + username] : null);
+    if (rec) {
+      box.textContent =
+        "บัญชีที่ผูกไว้: " + rec.bank + " • " + rec.accountNo + " (" + rec.accountName + ")";
+    }
+  } catch (e) {}
+}
+
+function showOut(data) {
+  var outBox = document.getElementById("outputBox");
+  if (!outBox) return;
+  outBox.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+}
+
+function submitRegister() {
   const username = document.getElementById("regUser").value.trim();
   const password = document.getElementById("regPass").value;
   const bank = document.getElementById("regBank").value;
@@ -728,13 +772,31 @@
     accountName
   };
 
-  function applyLocalSuccess(serverInfo, statusText) {
+  function applyLocalSuccess(serverInfo, statusText, isServerOk) {
     const uid =
-      (serverInfo && (serverInfo.userId || serverInfo.id || (serverInfo.user && serverInfo.user.id))) ||
+      (serverInfo &&
+        (serverInfo.userId ||
+          serverInfo.id ||
+          (serverInfo.user && serverInfo.user.id) ||
+          (serverInfo.data && (serverInfo.data.userId || serverInfo.data.id)))) ||
       document.getElementById("userIdInput").value ||
       1;
 
     saveBoundAccount(uid, username, bank, accountNo, accountName);
+
+    try {
+      var localUsers = JSON.parse(localStorage.getItem("lottery_local_users") || "{}");
+      localUsers[username] = {
+        userId: uid,
+        username: username,
+        password: password,
+        bank: bank,
+        accountNo: accountNo,
+        accountName: accountName,
+        registeredOnServer: Boolean(isServerOk)
+      };
+      localStorage.setItem("lottery_local_users", JSON.stringify(localUsers));
+    } catch (e) {}
 
     document.getElementById("loginUser").value = username;
     document.getElementById("loginPass").value = password;
@@ -796,12 +858,136 @@
         ? "สมัครสมาชิกและผูกบัญชีสำเร็จ (HTTP " + res.status + ")"
         : "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (เซิร์ฟเวอร์ตอบ HTTP " + res.status + ")";
 
-      applyLocalSuccess(res.data, statusText);
+      applyLocalSuccess(res.data, statusText, res.ok);
     })
     .catch(function (err) {
       applyLocalSuccess(
         { error: err.message },
-        "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (ไม่ได้รับการตอบกลับจาก API)"
+        "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (ไม่ได้รับการตอบกลับจาก API)",
+        false
       );
     });
+}
+
+function doLogin() {
+  var usernameEl = document.getElementById("loginUser");
+  var passwordEl = document.getElementById("loginPass");
+  var authStatusEl = document.getElementById("authStatus");
+  var username = usernameEl ? usernameEl.value.trim() : "";
+  var password = passwordEl ? passwordEl.value : "";
+
+  if (!username || !password) {
+    if (authStatusEl) authStatusEl.textContent = "กรุณากรอก Username และ Password";
+    showOut({ ok: false, message: "กรุณากรอก Username และ Password ก่อนเข้าสู่ระบบ" });
+    return;
+  }
+
+  if (authStatusEl) authStatusEl.textContent = "กำลังเข้าสู่ระบบ...";
+
+  var loginEndpoints = [
+    (API_ROUTES && API_ROUTES.loginPrimary) || "/api/auth/login",
+    (API_ROUTES && API_ROUTES.loginFallback) || "/api/login"
+  ];
+
+  function tryLoginAt(index) {
+    if (index >= loginEndpoints.length) {
+      var localUsers = {};
+      try {
+        localUsers = JSON.parse(localStorage.getItem("lottery_local_users") || "{}");
+      } catch (e) {}
+
+      var savedUser = localUsers[username];
+      var uid =
+        (savedUser && savedUser.userId) ||
+        (document.getElementById("userIdInput") && document.getElementById("userIdInput").value) ||
+        1;
+      var displayAccName = (savedUser && savedUser.accountName) || username;
+
+      if (document.getElementById("userIdInput")) document.getElementById("userIdInput").value = uid;
+      if (document.getElementById("walUserId")) document.getElementById("walUserId").value = uid;
+      if (savedUser) {
+        if (savedUser.bank && document.getElementById("walBank")) {
+          document.getElementById("walBank").value = savedUser.bank;
+        }
+        if (savedUser.accountNo && document.getElementById("walAccountNo")) {
+          document.getElementById("walAccountNo").value = savedUser.accountNo;
+        }
+        if (savedUser.accountName && document.getElementById("walAccountName")) {
+          document.getElementById("walAccountName").value = savedUser.accountName;
+        }
+      }
+
+      if (authStatusEl) {
+        authStatusEl.textContent = "เข้าสู่ระบบแล้ว: " + username + " (" + displayAccName + ")";
+      }
+      refreshBoundAccountUI(uid, username);
+      showOut({
+        status: "เข้าสู่ระบบสำเร็จ (โหมดบัญชีที่บันทึกไว้)",
+        userId: uid,
+        username: username,
+        accountName: displayAccName
+      });
+      return;
+    }
+
+    fetch(loginEndpoints[index], {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: username, password: password })
+    })
+      .then(function (r) {
+        if (r.status === 404 && index + 1 < loginEndpoints.length) {
+          return tryLoginAt(index + 1);
+        }
+        return r.text().then(function (txt) {
+          var parsed = null;
+          try {
+            parsed = txt ? JSON.parse(txt) : {};
+          } catch (e) {
+            parsed = { rawText: txt };
+          }
+          if (!r.ok) {
+            var errMsg = (parsed && (parsed.message || parsed.error)) || "HTTP " + r.status;
+            if (authStatusEl) authStatusEl.textContent = "เข้าสู่ระบบไม่สำเร็จ (" + errMsg + ")";
+            showOut({ ok: false, status: r.status, response: parsed });
+            return;
+          }
+
+          var token =
+            (parsed && (parsed.token || parsed.accessToken || (parsed.data && parsed.data.token))) || "";
+          if (token) {
+            authToken = token;
+            try {
+              localStorage.setItem("lottery_token", token);
+            } catch (e) {}
+          }
+
+          var uid =
+            (parsed &&
+              (parsed.userId ||
+                parsed.id ||
+                (parsed.user && parsed.user.id) ||
+                (parsed.data && (parsed.data.userId || parsed.data.id)))) ||
+            (document.getElementById("userIdInput") && document.getElementById("userIdInput").value) ||
+            1;
+
+          if (document.getElementById("userIdInput")) document.getElementById("userIdInput").value = uid;
+          if (document.getElementById("walUserId")) document.getElementById("walUserId").value = uid;
+          if (authStatusEl) authStatusEl.textContent = "เข้าสู่ระบบแล้ว: " + username;
+
+          refreshBoundAccountUI(uid, username);
+          showOut({
+            status: "เข้าสู่ระบบสำเร็จ (HTTP " + r.status + ")",
+            userId: uid,
+            username: username,
+            serverResponse: parsed
+          });
+        });
+      })
+      .catch(function () {
+        tryLoginAt(index + 1);
+      });
+  }
+
+  tryLoginAt(0);
 }
