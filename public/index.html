@@ -30,7 +30,7 @@
       --muted: #9aa3c7;
       --border: rgba(0, 229, 255, 0.24);
     }
-    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+- { box-sizing: border-box; font-family: Tahoma, sans-serif; }
     body {
       margin: 0;
       background:
@@ -700,515 +700,111 @@
             return;
           }
           alert(
-            "วิธีติดตั้งบน Android:\nกดปุ่มเมนูมุมบนขวา (⋮) แล้วเลือก 'ติดตั้งแอป' หรือ 'เพิ่มลงในหน้าจอหลัก'"
-          );
-        });
-      }
+            "วิธีติดตั้งบน Android:\nกดปุ่มเมนูม
 
-      if (iosBtn) {
-        iosBtn.addEventListener("click", function() {
-          if (isStandalone) {
-            alert("แอปถูกติดตั้งบนหน้าจอโฮมเรียบร้อยแล้วครับ");
-            return;
-          }
-          alert(
-            "วิธีติดตั้งบน iOS (iPhone / iPad):\n1. กดปุ่ม แชร์ (ไอคอนสี่เหลี่ยมมีลูกศรชี้ขึ้น)\n2. เลื่อนลงแล้วกด 'เพิ่มไปยังหน้าจอโฮม'"
-          );
-        });
-      }
-
-      window.addEventListener("appinstalled", function() {
-        deferredPrompt = null;
-        if (androidSub) androidSub.textContent = "ติดตั้งแล้ว";
-      });
-    })();
-
-    function normalizeStr(s) {
-      return String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
-    }
-    function normalizeAcctNo(s) {
-      return String(s || "").replace(/[^0-9]/g, "");
-    }
-    function saveBoundAccount(userId, username, bank, accountNo, accountName) {
-      var key = String(userId || username || "1");
-      boundAccounts[key] = {
-        userId: userId,
-        username: username,
-        bank: bank,
-        accountNo: accountNo,
-        accountName: accountName
-      };
-      if (username) {
-        boundAccounts["u:" + normalizeStr(username)] = boundAccounts[key];
-      }
-      localStorage.setItem("lottery_bound_accounts", JSON.stringify(boundAccounts));
-    }
-    function getBoundAccount(userId, username) {
-      if (boundAccounts[String(userId)]) return boundAccounts[String(userId)];
-      if (username && boundAccounts["u:" + normalizeStr(username)]) return boundAccounts["u:" + normalizeStr(username)];
-      var keys = Object.keys(boundAccounts);
-      for (var i = 0; i < keys.length; i++) {
-        if (keys[i].indexOf("u:") !== 0 && boundAccounts[keys[i]].accountName) {
-          return boundAccounts[keys[i]];
-        }
-      }
-      return null;
-    }
-    function refreshBoundAccountUI(userId, username) {
-      var acc = getBoundAccount(userId, username);
-      var box = document.getElementById("boundAccountBox");
-      if (acc) {
-        box.innerHTML =
-          "<strong>บัญชีที่ผูกไว้:</strong> " + acc.bank + " | เลขที่ <strong>" + acc.accountNo + "</strong> | ชื่อบัญชี <strong>" + acc.accountName + "</strong>";
-        if (!document.getElementById("walAccountNo").value) {
-          document.getElementById("walAccountNo").value = acc.accountNo;
-        }
-        if (!document.getElementById("walAccountName").value) {
-          document.getElementById("walAccountName").value = acc.accountName;
-        }
-      } else {
-        box.innerHTML = "บัญชีที่ผูกไว้: ยังไม่มีข้อมูลบัญชีที่ผูก (แนะนำให้สมัครสมาชิกและผูกบัญชีธนาคารก่อน)";
-      }
-    }
-
-    function authHeaders() {
-      var h = { "Content-Type": "application/json" };
-      if (authToken) h["Authorization"] = "Bearer " + authToken;
-      return h;
-    }
-    function showOut(data) {
-      document.getElementById("outputBox").textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
-    }
-    function openRegister() {
-      document.getElementById("registerModal").classList.remove("hidden");
-    }
-    function closeRegister() {
-      document.getElementById("registerModal").classList.add("hidden");
-    }
-    function openWalletModal(mode) {
-      walletMode = mode === "withdraw" ? "withdraw" : "deposit";
-      var uid = document.getElementById("userIdInput").value || 1;
-      var uname = document.getElementById("loginUser").value.trim();
-      document.getElementById("walUserId").value = uid;
-      document.getElementById("walDrawId").value = document.getElementById("drawIdInput").value || 1;
-      document.getElementById("walletModalTitle").textContent =
-        walletMode === "deposit" ? "แจ้งฝากเงิน (ตรวจชื่อ & เลขบัญชี)" : "แจ้งถอนเงิน (ตรวจชื่อ & เลขบัญชี)";
-      document.getElementById("walletModalTitle").style.color =
-        walletMode === "deposit" ? "var(--gold)" : "var(--cyan)";
-      document.getElementById("walAmountLabel").textContent =
-        walletMode === "deposit" ? "ยอดเงินที่ฝาก (บาท)" : "ยอดเงินที่ต้องการถอน (บาท)";
-      var btn = document.getElementById("walSubmitBtn");
-      btn.className = (walletMode === "deposit" ? "btn-gold" : "btn-cyan") + " shimmer-host";
-      btn.textContent =
-        walletMode === "deposit" ? "ตรวจสอบและยืนยันแจ้งฝากเงิน" : "ตรวจสอบและยืนยันแจ้งถอนเงิน";
-      refreshBoundAccountUI(uid, uname);
-      document.getElementById("walletModal").classList.remove("hidden");
-    }
-    function closeWalletModal() {
-      document.getElementById("walletModal").classList.add("hidden");
-    }
     function submitRegister() {
-      var username = document.getElementById("regUser").value.trim();
-      var password = document.getElementById("regPass").value;
-      var bank = document.getElementById("regBank").value;
-      var accountNo = normalizeAcctNo(document.getElementById("regAccountNo").value);
-      var accountName = document.getElementById("regAccountName").value.trim().replace(/\s+/g, " ");
+      const username = document.getElementById("regUser").value.trim();
+      const password = document.getElementById("regPass").value;
+      const bank = document.getElementById("regBank").value;
+      const accountNo = normalizeAcctNo(document.getElementById("regAccountNo").value);
+      const accountName = document.getElementById("regAccountName").value.trim().replace(/\s+/g, " ");
+      const msgEl = document.getElementById("regMsg");
 
       if (!username || !password || !accountNo || !accountName) {
-        document.getElementById("regMsg").textContent = "กรุณากรอก Username, Password, เลขที่บัญชี และชื่อเจ้าของบัญชีให้ครบครับ";
+        msgEl.textContent = "กรุณากรอก Username, Password, เลขที่บัญชี และชื่อเจ้าของบัญชีให้ครบครับ";
+        msgEl.scrollTop = msgEl.scrollHeight;
         return;
       }
-      var payload = {
-        username: username,
-        password: password,
+
+      msgEl.textContent = "กำลังส่งข้อมูลสมัครสมาชิกและผูกบัญชี...";
+
+      const payload = {
+        username,
+        password,
         name: accountName,
         displayName: accountName,
-        bank: bank,
-        accountNo: accountNo,
-        accountName: accountName
+        bank,
+        accountNo,
+        accountName
       };
+
+      function applyLocalSuccess(serverInfo, statusText) {
+        const uid =
+          (serverInfo && (serverInfo.userId || serverInfo.id || (serverInfo.user && serverInfo.user.id))) ||
+          document.getElementById("userIdInput").value ||
+          1;
+
+        saveBoundAccount(uid, username, bank, accountNo, accountName);
+
+        document.getElementById("loginUser").value = username;
+        document.getElementById("loginPass").value = password;
+        document.getElementById("userIdInput").value = uid;
+        document.getElementById("walUserId").value = uid;
+        document.getElementById("walBank").value = bank;
+        document.getElementById("walAccountNo").value = accountNo;
+        document.getElementById("walAccountName").value = accountName;
+        document.getElementById("authStatus").textContent = "ผูกบัญชีแล้ว: " + accountName;
+
+        refreshBoundAccountUI(uid, username);
+
+        const outData = {
+          status: statusText,
+          boundAccount: {
+            bank,
+            accountNo,
+            accountName
+          },
+          serverResponse: serverInfo || null
+        };
+
+        msgEl.textContent = JSON.stringify(outData, null, 2);
+        showOut(outData);
+      }
+
       fetch(API_ROUTES.registerPrimary, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       })
-      .then(function(r) {
-        if (r.status === 404) {
-          return fetch(API_ROUTES.registerFallback, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        }
-        return r;
-      })
-      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
-      .then(function(res) {
-        var newId = (res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id))) || document.getElementById("userIdInput").value || 1;
-        saveBoundAccount(newId, username, bank, accountNo, accountName);
-        document.getElementById("loginUser").value = username;
-        document.getElementById("loginPass").value = password;
-        if (res.d && (res.d.userId || res.d.id || (res.d.user && res.d.user.id))) {
-          document.getElementById("userIdInput").value = newId;
-        }
-        document.getElementById("walAccountNo").value = accountNo;
-        document.getElementById("walAccountName").value = accountName;
-        document.getElementById("authStatus").textContent = "สมัคร & ผูกบัญชีแล้ว: " + accountName;
-        document.getElementById("regMsg").textContent = JSON.stringify({
-          status: res.ok ? "สมัครสมาชิกและผูกบัญชีสำเร็จ" : "บันทึกบัญชีบนหน้าจอและส่งคำขอแล้ว",
-          boundAccount: { bank: bank, accountNo: accountNo, accountName: accountName },
-          serverResponse: res.d
-        }, null, 2);
-      })
-      .catch(function(err) {
-        var uid = document.getElementById("userIdInput").value || 1;
-        saveBoundAccount(uid, username, bank, accountNo, accountName);
-        document.getElementById("walAccountNo").value = accountNo;
-        document.getElementById("walAccountName").value = accountName;
-        document.getElementById("regMsg").textContent = JSON.stringify({
-          status: "บันทึกบัญชีที่ผูกไว้บนหน้าจอแล้ว",
-          boundAccount: { bank: bank, accountNo: accountNo, accountName: accountName },
-          detail: err.message
-        }, null, 2);
-      });
-    }
-    function submitWalletAction() {
-      var actionLabel = walletMode === "withdraw" ? "ถอนเงิน" : "ฝากเงิน";
-      var userId = Number(document.getElementById("walUserId").value || 1);
-      var drawId = Number(document.getElementById("walDrawId").value || 1);
-      var bank = document.getElementById("walBank").value;
-      var accountNo = normalizeAcctNo(document.getElementById("walAccountNo").value);
-      var accountName = document.getElementById("walAccountName").value.trim().replace(/\s+/g, " ");
-      var amount = Number(document.getElementById("walAmount").value || 0);
-      var note = document.getElementById("walNote").value.trim();
-      var bypass = document.getElementById("bypassMatchCheck").checked;
-
-      if (!accountNo || !accountName || amount <= 0) {
-        document.getElementById("walMsg").textContent = "กรุณากรอกเลขที่บัญชี ชื่อเจ้าของบัญชี และยอด" + actionLabel + "ให้ครบครับ";
-        return;
-      }
-
-      var bound = getBoundAccount(userId, document.getElementById("loginUser").value.trim());
-      if (bound && !bypass) {
-        var nameMatch = normalizeStr(accountName) === normalizeStr(bound.accountName);
-        var acctMatch = accountNo === normalizeAcctNo(bound.accountNo);
-        if (!nameMatch || !acctMatch) {
-          var reasons = [];
-          if (!nameMatch) reasons.push("ชื่อบัญชี (" + accountName + ") ไม่ตรงกับชื่อที่สมัคร (" + bound.accountName + ")");
-          if (!acctMatch) reasons.push("เลขบัญชี (" + accountNo + ") ไม่ตรงกับเลขบัญชีที่สมัคร (" + bound.accountNo + ")");
-          document.getElementById("walMsg").textContent =
-            "ปฏิเสธการ" + actionLabel + ": บัญชีต้องตรงกับบัญชีที่สมัคร\n- " + reasons.join("\n- ");
-          return;
-        }
-      }
-
-      var fullNote = actionLabel + " " + amount.toLocaleString() + " บาท | " + bank + " | เลขบัญชี " + accountNo + " | ชื่อบัญชี " + accountName + (note ? " | " + note : "");
-      var primaryUrl = walletMode === "withdraw" ? API_ROUTES.withdrawPrimary : API_ROUTES.depositPrimary;
-      var fallbackUrl = walletMode === "withdraw" ? API_ROUTES.withdrawFallback : API_ROUTES.depositFallback;
-      var payload = {
-        type: walletMode,
-        userId: userId,
-        drawId: drawId,
-        bank: bank,
-        accountNo: accountNo,
-        accountName: accountName,
-        amount: amount,
-        paidAmount: walletMode === "withdraw" ? amount : 0,
-        note: fullNote
-      };
-
-      fetch(primaryUrl, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify(payload)
-      })
-      .then(function(r) {
-        if (r.status === 404) {
-          return fetch(fallbackUrl, {
-            method: "POST",
-            headers: authHeaders(),
-            body: JSON.stringify(payload)
-          });
-        }
-        return r;
-      })
-      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
-      .then(function(res) {
-        var record = {
-          action: actionLabel,
-          status: res.ok ? "ผ่านการตรวจบัญชีและบันทึกรายการ" + actionLabel + "แล้ว" : "ผ่านการตรวจบัญชีและส่งถึงเซิร์ฟเวอร์แล้ว",
-          accountVerified: bound ? true : "ยังไม่ได้ผูกบัญชีล่วงหน้า",
-          userId: userId,
-          drawId: drawId,
-          bank: bank,
-          accountNo: accountNo,
-          accountName: accountName,
-          amount: amount,
-          note: fullNote,
-          serverResponse: res.d
-        };
-        document.getElementById("walMsg").textContent = JSON.stringify(record, null, 2);
-        showOut(record);
-      })
-      .catch(function(err) {
-        var fallbackRecord = {
-          action: actionLabel,
-          status: "ผ่านการตรวจบัญชีและบันทึกบนหน้าจอแล้ว",
-          userId: userId,
-          drawId: drawId,
-          bank: bank,
-          accountNo: accountNo,
-          accountName: accountName,
-          amount: amount,
-          note: fullNote,
-          detail: err.message
-        };
-        document.getElementById("walMsg").textContent = JSON.stringify(fallbackRecord, null, 2);
-        showOut(fallbackRecord);
-      });
-    }
-    function checkBackendAPIs() {
-      var drawId = Number(document.getElementById("drawIdInput").value || 1);
-      var targets = [
-        { name: "Draw Summary", url: "/api/draws/" + drawId + "/summary" },
-        { name: "Register Route", url: API_ROUTES.registerPrimary },
-        { name: "Deposit Route", url: API_ROUTES.depositPrimary },
-        { name: "Withdraw Route", url: API_ROUTES.withdrawPrimary }
-      ];
-      document.getElementById("adminBox").textContent = "กำลังตรวจสอบ API หลังบ้าน...";
-      Promise.all(targets.map(function(t) {
-        return fetch(t.url, { headers: authHeaders() })
-          .then(function(r) {
-            return { endpoint: t.name, path: t.url, httpStatus: r.status, reachable: r.status !== 404 };
-          })
-          .catch(function(e) {
-            return { endpoint: t.name, path: t.url, reachable: false, error: e.message };
-          });
-      })).then(function(results) {
-        var report = {
-          checkedAt: new Date().toISOString(),
-          configuredRoutes: API_ROUTES,
-          endpoints: results
-        };
-        document.getElementById("adminBox").textContent = JSON.stringify(report, null, 2);
-      });
-    }
-    function switchTab(tab) {
-      document.getElementById("tabLobby").classList.toggle("active", tab === "lobby");
-      document.getElementById("tabPromos").classList.toggle("active", tab === "promos");
-      document.getElementById("tabAdmin").classList.toggle("active", tab === "admin");
-      document.getElementById("viewLobby").classList.toggle("hidden", tab !== "lobby");
-      document.getElementById("viewPromos").classList.toggle("hidden", tab !== "promos");
-      document.getElementById("viewAdmin").classList.toggle("hidden", tab !== "admin");
-    }
-    function filterCategory(cat, el) {
-      activeCategory = cat;
-      switchTab("lobby");
-      var pills = document.querySelectorAll("#catPills .pill");
-      for (var i = 0; i < pills.length; i++) {
-        pills[i].classList.toggle("active", el ? pills[i] === el : pills[i].textContent.trim() === cat);
-      }
-      renderMarkets();
-    }
-    function renderMarkets() {
-      var tbody = document.getElementById("lotteryMarketTable");
-      tbody.innerHTML = "";
-      for (var i = 0; i < MARKETS.length; i++) {
-        var m = MARKETS[i];
-        if (activeCategory !== "ทั้งหมด" && m.cat !== activeCategory) continue;
-        var tr = document.createElement("tr");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-cyan";
-        btn.style.cssText = "padding:5px 10px;font-size:12px";
-        btn.textContent = "แทงงวดนี้";
-        btn.onclick = (function(id, title) {
-          return function() { selectMarket(id, title); };
-        })(m.drawId, m.cat + " - " + m.name);
-
-        tr.innerHTML =
-          "<td><strong>" + m.cat + "</strong></td>" +
-          "<td>" + m.name + "</td>" +
-          "<td>#" + m.drawId + "</td>" +
-          "<td style='color:var(--pink-purple);font-weight:700'>" + m.rate + "</td>" +
-          "<td>" + m.time + "</td>" +
-          "<td></td>";
-        tr.lastElementChild.appendChild(btn);
-        tbody.appendChild(tr);
-      }
-    }
-    function selectMarket(drawId, label) {
-      document.getElementById("drawIdInput").value = drawId;
-      document.getElementById("drawInfo").textContent = "งวดที่เลือก: #" + drawId + " (" + label + ")";
-      loadSummary();
-      jumpToBet();
-    }
-    function jumpToBet() {
-      switchTab("lobby");
-      document.getElementById("betSection").scrollIntoView({ behavior: "smooth" });
-    }
-    function usePromo(note) {
-      document.getElementById("customerNoteInput").value = note;
-      jumpToBet();
-    }
-    function buildGrid() {
-      var wrap = document.getElementById("grid0099");
-      wrap.innerHTML = "";
-      for (var i = 0; i < 100; i++) {
-        var num = (i < 10 ? "0" : "") + i;
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "num-btn";
-        btn.textContent = num;
-        btn.setAttribute("data-num", num);
-        btn.onclick = (function(n, b) { return function() { toggleNum(n, b); }; })(num, btn);
-        wrap.appendChild(btn);
-      }
-    }
-    function toggleNum(num, btn) {
-      if (selectedNums[num]) { delete selectedNums[num]; btn.classList.remove("selected"); }
-      else { selectedNums[num] = true; btn.classList.add("selected"); }
-      syncRawTextFromSelected();
-    }
-    function selectDouble() {
-      clearSelected();
-      for (var i = 0; i < 10; i++) {
-        var num = "" + i + i;
-        selectedNums[num] = true;
-        var btn = document.querySelector('.num-btn[data-num="' + num + '"]');
-        if (btn) btn.classList.add("selected");
-      }
-      syncRawTextFromSelected();
-    }
-    function clearSelected() {
-      selectedNums = {};
-      var sel = document.querySelectorAll(".num-btn.selected");
-      for (var i = 0; i < sel.length; i++) sel[i].classList.remove("selected");
-      document.getElementById("rawTextInput").value = "";
-    }
-    function syncRawTextFromSelected() {
-      var amt = Number(document.getElementById("betAmount").value || 20);
-      var mode = document.getElementById("betMode").value;
-      var lines = [];
-      for (var n in selectedNums) {
-        if (!selectedNums.hasOwnProperty(n)) continue;
-        if (mode === "บนxล่าง") {
-          lines.push(n + " บน " + amt);
-          lines.push(n + " ล่าง " + amt);
-        } else if (mode === "บน") {
-          lines.push(n + " บน " + amt);
-        } else if (mode === "ล่าง") {
-          lines.push(n + " ล่าง " + amt);
-        } else if (mode === "3ตัวโต๊ด") {
-          lines.push(n + " โต๊ด " + amt);
-        } else {
-          lines.push(n + " บน " + amt);
-        }
-      }
-      document.getElementById("rawTextInput").value = lines.join("\n");
-    }
-    document.getElementById("betAmount").addEventListener("input", syncRawTextFromSelected);
-    document.getElementById("betMode").addEventListener("change", syncRawTextFromSelected);
-
-    function doLogin() {
-      var username = document.getElementById("loginUser").value.trim();
-      var password = document.getElementById("loginPass").value;
-      fetch("/api/auth/login", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:username, password:password}) })
-      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-      .then(function(res){
-        if (!res.ok) return showOut(res.d);
-        if (res.d.token) { authToken = res.d.token; localStorage.setItem("lottery_token", authToken); }
-        document.getElementById("authStatus").textContent = "ล็อกอินแล้ว: " + username;
-        showOut(res.d);
-      }).catch(function(err){ showOut("Login error: " + err.message); });
-    }
-    function loadSummary() {
-      var drawId = Number(document.getElementById("drawIdInput").value || 1);
-      fetch("/api/draws/" + drawId + "/summary", { headers:authHeaders() })
-      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-      .then(function(res){
-        if (!res.ok) return showOut(res.d);
-        var t = res.d.totals || {};
-        document.getElementById("stSlips").textContent = t.slipCount || 0;
-        document.getElementById("stGross").textContent = Number(t.grossAmount || 0).toLocaleString();
-        document.getElementById("stDisc").textContent = Number(t.discountAmount || 0).toLocaleString();
-        document.getElementById("stNet").textContent = Number(t.netAmount || 0).toLocaleString();
-        document.getElementById("stWin").textContent = Number(t.winAmount || t.payoutAmount || 0).toLocaleString();
-        if (res.d.draw) document.getElementById("drawInfo").textContent = "งวดที่ " + res.d.draw.id + " | สถานะ: " + (res.d.draw.status || "-");
-        var tbody = document.getElementById("slipsTable");
-        tbody.innerHTML = "";
-        var slips = res.d.slips || [];
-        for (var i = 0; i < slips.length; i++) {
-          var s = slips[i];
-          var isCancel = s.status === "cancelled" || s.cancelled_at;
-          var tr = document.createElement("tr");
-          tr.innerHTML = "<td>#" + s.id + "</td><td>" + (s.user_id || "-") + "</td><td>" + (s.raw_text || s.rawText || "-") + "</td><td>" + Number(s.net_amount || s.gross_amount || 0).toLocaleString() + "</td><td>" + (s.status || "active") + "</td><td></td>";
-          if (isCancel) {
-            tr.lastElementChild.textContent = "-";
-          } else {
-            var cBtn = document.createElement("button");
-            cBtn.type = "button";
-            cBtn.className = "btn-red";
-            cBtn.style.cssText = "padding:4px 8px;font-size:12px";
-            cBtn.textContent = "ยกเลิก";
-            cBtn.onclick = (function(sid) { return function() { cancelSlip(sid); }; })(s.id);
-            tr.lastElementChild.appendChild(cBtn);
+        .then(function (r) {
+          if (r.status === 404) {
+            return fetch(API_ROUTES.registerFallback, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
           }
-          tbody.appendChild(tr);
-        }
-      }).catch(function(err){ showOut("Load summary error: " + err.message); });
-    }
-    function submitSlip() {
-      var drawId = Number(document.getElementById("drawIdInput").value || 1);
-      var userId = Number(document.getElementById("userIdInput").value || 1);
-      var rawText = document.getElementById("rawTextInput").value.trim();
-      var customerNote = document.getElementById("customerNoteInput").value.trim() || null;
-      if (!rawText) return showOut("กรุณาเลือกเลขหรือพิมพ์รายการโพยก่อนครับ");
-      fetch("/api/slips", { method:"POST", headers:authHeaders(), body:JSON.stringify({drawId:drawId, userId:userId, rawText:rawText, customerNote:customerNote}) })
-      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-      .then(function(res){ showOut(res.d); if (res.ok) loadSummary(); })
-      .catch(function(err){ showOut("Submit error: " + err.message); });
-    }
-    function cancelSlip(slipId) {
-      fetch("/api/slips/" + slipId + "/cancel", { method:"PATCH", headers:authHeaders() })
-      .then(function(r){ return r.json(); })
-      .then(function(d){ showOut(d); loadSummary(); })
-      .catch(function(err){ showOut("Cancel error: " + err.message); });
-    }
-    function settleDraw() {
-      var drawId = Number(document.getElementById("drawIdInput").value || 1);
-      var resultTop = document.getElementById("resTop").value.trim();
-      var result2Down = document.getElementById("res2Down").value.trim();
-      var result3Front = document.getElementById("res3Front").value.split(",").map(function(x){return x.trim();}).filter(Boolean);
-      var result3Back = document.getElementById("res3Back").value.split(",").map(function(x){return x.trim();}).filter(Boolean);
-      fetch("/api/draws/" + drawId + "/settle", { method:"POST", headers:authHeaders(), body:JSON.stringify({resultTop:resultTop, result2Down:result2Down, result3Front:result3Front, result3Back:result3Back}) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); loadSummary(); })
-      .catch(function(err){ document.getElementById("adminBox").textContent = "Settle error: " + err.message; });
-    }
-    function settlePayment() {
-      var drawId = Number(document.getElementById("drawIdInput").value || 1);
-      var userId = Number(document.getElementById("payUserId").value || 1);
-      var paidAmount = Number(document.getElementById("payAmount").value || 0);
-      var note = document.getElementById("payNote").value.trim() || "โอนเคลียร์ยอด";
-      fetch("/api/ledger/settle-payment", { method:"POST", headers:authHeaders(), body:JSON.stringify({userId:userId, drawId:drawId, paidAmount:paidAmount, note:note}) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); })
-      .catch(function(err){ document.getElementById("adminBox").textContent = "Payment error: " + err.message; });
-    }
-    function loadLedgerByUser() {
-      var userId = Number(document.getElementById("payUserId").value || 1);
-      fetch("/api/ledger/" + userId, { headers:authHeaders() })
-      .then(function(r){ return r.json(); })
-      .then(function(d){ document.getElementById("adminBox").textContent = JSON.stringify(d, null, 2); })
-      .catch(function(err){ document.getElementById("adminBox").textContent = "Ledger error: " + err.message; });
-    }
+          return r;
+        })
+        .then(function (r) {
+          return r.text().then(function (txt) {
+            let parsed = null;
+            try {
+              parsed = txt ? JSON.parse(txt) : {};
+            } catch (e) {
+              parsed = { rawText: txt };
+            }
+            return {
+              ok: r.ok,
+              status: r.status,
+              data: parsed
+            };
+          });
+        })
+        .then(function (res) {
+          const statusText = res.ok
+            ? "สมัครสมาชิกและผูกบัญชีสำเร็จ (HTTP " + res.status + ")"
+            : "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (เซิร์ฟเวอร์ตอบ HTTP " + res.status + ")";
 
-    renderMarkets();
-    buildGrid();
-    refreshBoundAccountUI(document.getElementById("userIdInput").value || 1, document.getElementById("loginUser").value.trim());
-    if (authToken) document.getElementById("authStatus").textContent = "มี Token ในเครื่องแล้ว";
-    loadSummary();
+          applyLocalSuccess(res.data, statusText);
+        })
+        .catch(function (err) {
+          applyLocalSuccess(
+            { error: err.message },
+            "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (ไม่ได้รับการตอบกลับจาก API)"
+          );
+        });
+    }
   </script>
 </body>
 </html>
