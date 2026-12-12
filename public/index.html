@@ -702,109 +702,106 @@
           alert(
             "วิธีติดตั้งบน Android:\nกดปุ่มเมนูม
 
-    function submitRegister() {
-      const username = document.getElementById("regUser").value.trim();
-      const password = document.getElementById("regPass").value;
-      const bank = document.getElementById("regBank").value;
-      const accountNo = normalizeAcctNo(document.getElementById("regAccountNo").value);
-      const accountName = document.getElementById("regAccountName").value.trim().replace(/\s+/g, " ");
-      const msgEl = document.getElementById("regMsg");
+ function submitRegister() {
+  const username = document.getElementById("regUser").value.trim();
+  const password = document.getElementById("regPass").value;
+  const bank = document.getElementById("regBank").value;
+  const accountNo = normalizeAcctNo(document.getElementById("regAccountNo").value);
+  const accountName = document.getElementById("regAccountName").value.trim().replace(/\s+/g, " ");
+  const msgEl = document.getElementById("regMsg");
 
-      if (!username || !password || !accountNo || !accountName) {
-        msgEl.textContent = "กรุณากรอก Username, Password, เลขที่บัญชี และชื่อเจ้าของบัญชีให้ครบครับ";
-        msgEl.scrollTop = msgEl.scrollHeight;
-        return;
-      }
+  if (!username || !password || !accountNo || !accountName) {
+    msgEl.textContent = "กรุณากรอก Username, Password, เลขที่บัญชี และชื่อเจ้าของบัญชีให้ครบครับ";
+    msgEl.scrollTop = msgEl.scrollHeight;
+    return;
+  }
 
-      msgEl.textContent = "กำลังส่งข้อมูลสมัครสมาชิกและผูกบัญชี...";
+  msgEl.textContent = "กำลังส่งข้อมูลสมัครสมาชิกและผูกบัญชี...";
 
-      const payload = {
-        username,
-        password,
-        name: accountName,
-        displayName: accountName,
+  const payload = {
+    username,
+    password,
+    name: accountName,
+    displayName: accountName,
+    bank,
+    accountNo,
+    accountName
+  };
+
+  function applyLocalSuccess(serverInfo, statusText) {
+    const uid =
+      (serverInfo && (serverInfo.userId || serverInfo.id || (serverInfo.user && serverInfo.user.id))) ||
+      document.getElementById("userIdInput").value ||
+      1;
+
+    saveBoundAccount(uid, username, bank, accountNo, accountName);
+
+    document.getElementById("loginUser").value = username;
+    document.getElementById("loginPass").value = password;
+    document.getElementById("userIdInput").value = uid;
+    document.getElementById("walUserId").value = uid;
+    document.getElementById("walBank").value = bank;
+    document.getElementById("walAccountNo").value = accountNo;
+    document.getElementById("walAccountName").value = accountName;
+    document.getElementById("authStatus").textContent = "ผูกบัญชีแล้ว: " + accountName;
+
+    refreshBoundAccountUI(uid, username);
+
+    const outData = {
+      status: statusText,
+      boundAccount: {
         bank,
         accountNo,
         accountName
-      };
+      },
+      serverResponse: serverInfo || null
+    };
 
-      function applyLocalSuccess(serverInfo, statusText) {
-        const uid =
-          (serverInfo && (serverInfo.userId || serverInfo.id || (serverInfo.user && serverInfo.user.id))) ||
-          document.getElementById("userIdInput").value ||
-          1;
+    msgEl.textContent = JSON.stringify(outData, null, 2);
+    showOut(outData);
+  }
 
-        saveBoundAccount(uid, username, bank, accountNo, accountName);
-
-        document.getElementById("loginUser").value = username;
-        document.getElementById("loginPass").value = password;
-        document.getElementById("userIdInput").value = uid;
-        document.getElementById("walUserId").value = uid;
-        document.getElementById("walBank").value = bank;
-        document.getElementById("walAccountNo").value = accountNo;
-        document.getElementById("walAccountName").value = accountName;
-        document.getElementById("authStatus").textContent = "ผูกบัญชีแล้ว: " + accountName;
-
-        refreshBoundAccountUI(uid, username);
-
-        const outData = {
-          status: statusText,
-          boundAccount: {
-            bank,
-            accountNo,
-            accountName
-          },
-          serverResponse: serverInfo || null
-        };
-
-        msgEl.textContent = JSON.stringify(outData, null, 2);
-        showOut(outData);
-      }
-
-      fetch(API_ROUTES.registerPrimary, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (r) {
-          if (r.status === 404) {
-            return fetch(API_ROUTES.registerFallback, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
-          }
-          return r;
-        })
-        .then(function (r) {
-          return r.text().then(function (txt) {
-            let parsed = null;
-            try {
-              parsed = txt ? JSON.parse(txt) : {};
-            } catch (e) {
-              parsed = { rawText: txt };
-            }
-            return {
-              ok: r.ok,
-              status: r.status,
-              data: parsed
-            };
-          });
-        })
-        .then(function (res) {
-          const statusText = res.ok
-            ? "สมัครสมาชิกและผูกบัญชีสำเร็จ (HTTP " + res.status + ")"
-            : "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (เซิร์ฟเวอร์ตอบ HTTP " + res.status + ")";
-
-          applyLocalSuccess(res.data, statusText);
-        })
-        .catch(function (err) {
-          applyLocalSuccess(
-            { error: err.message },
-            "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (ไม่ได้รับการตอบกลับจาก API)"
-          );
+  fetch(API_ROUTES.registerPrimary, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+    .then(function (r) {
+      if (r.status === 404) {
+        return fetch(API_ROUTES.registerFallback, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-    }
-  </script>
-</body>
-</html>
+      }
+      return r;
+    })
+    .then(function (r) {
+      return r.text().then(function (txt) {
+        let parsed = null;
+        try {
+          parsed = txt ? JSON.parse(txt) : {};
+        } catch (e) {
+          parsed = { rawText: txt };
+        }
+        return {
+          ok: r.ok,
+          status: r.status,
+          data: parsed
+        };
+      });
+    })
+    .then(function (res) {
+      const statusText = res.ok
+        ? "สมัครสมาชิกและผูกบัญชีสำเร็จ (HTTP " + res.status + ")"
+        : "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (เซิร์ฟเวอร์ตอบ HTTP " + res.status + ")";
+
+      applyLocalSuccess(res.data, statusText);
+    })
+    .catch(function (err) {
+      applyLocalSuccess(
+        { error: err.message },
+        "บันทึกบัญชีที่ผูกไว้บนเครื่องแล้ว (ไม่ได้รับการตอบกลับจาก API)"
+      );
+    });
+}
